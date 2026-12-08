@@ -7,7 +7,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Molle:ital@1&family=Outfit:wght@100..900&family=Praise&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lobster&family=Molle:ital@1&family=Outfit:wght@100..900&family=Praise&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://use.typekit.net/csj0vlf.css">
 
     <style>
@@ -26,7 +26,7 @@
             --jasmine: #EED47A;
 
             --font-body: "Outfit", "futura-pt", sans-serif;
-            --font-serif: "Molle", "carilliantine", serif;
+            --font-serif: "Lobster", "carilliantine", cursive;
             --font-display: "Praise", "carilliantine", cursive;
 
             --primary-color: var(--pink-mist);
@@ -174,7 +174,7 @@
             text-shadow: 0 0 16px var(--glow); white-space: nowrap;
         }
         .nav-brand .brand-tag {
-            font-family: var(--font-serif); font-style: italic; font-size: 0.72rem;
+            font-family: var(--font-body); font-style: italic; font-size: 0.72rem;
             color: var(--text-soft); letter-spacing: 0.5px; white-space: nowrap; margin-top: 2px;
         }
         .nav-menu {
@@ -292,7 +292,7 @@
 
         .page-hero-title { text-align: center; padding: 1.5rem 0 0; }
         .page-hero-title .eyebrow {
-            font-family: var(--font-serif); font-style: italic; font-size: 1rem;
+            font-family: var(--font-body); font-style: italic; font-size: 1rem;
             color: var(--primary-color); letter-spacing: 2px; margin-bottom: 6px; display: block;
         }
         .page-hero-title h1.brand-display {
@@ -370,7 +370,7 @@
 
         .section-title {
             text-align: center; margin-bottom: 0.6rem;
-            font-family: var(--font-serif); font-style: italic; font-weight: 400;
+            font-family: var(--font-serif); font-weight: 400;
             font-size: clamp(2rem, 5.5vw, 3rem); color: var(--primary-color);
             letter-spacing: 1px; line-height: 1.1; position: relative;
             text-shadow: 0 0 25px var(--glow);
@@ -414,7 +414,7 @@
 
         .about-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
         .about-card h3 {
-            font-family: var(--font-serif); font-style: italic; font-weight: 400;
+            font-family: var(--font-serif); font-weight: 400;
             font-size: clamp(1.4rem, 3vw, 1.8rem); margin-bottom: 1rem; color: var(--primary-color);
         }
         .about-card p { font-family: var(--font-body); font-weight: 300; color: var(--text-soft); margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.6; }
@@ -437,7 +437,7 @@
         }
         .issue-card:hover .issue-icon { transform: scale(1.25) rotate(-8deg); }
         .issue-card h3 {
-            font-family: var(--font-serif); font-style: italic; font-weight: 400;
+            font-family: var(--font-serif); font-weight: 400;
             font-size: clamp(1.4rem, 3vw, 1.8rem); margin-bottom: 1rem; color: var(--primary-color);
         }
         .issue-card p { font-family: var(--font-body); color: var(--text-soft); font-size: 0.95rem; line-height: 1.5; }
@@ -456,7 +456,7 @@
         .services-category.active { display: block; }
         .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
         .service-card h3 {
-            font-family: var(--font-serif); font-style: italic; font-weight: 400;
+            font-family: var(--font-serif); font-weight: 400;
             font-size: clamp(1.3rem, 2.8vw, 1.7rem); margin-bottom: 0.5rem; color: var(--primary-color);
         }
         .service-price { font-family: var(--font-body); font-weight: 600; font-size: clamp(1.15rem, 2.5vw, 1.4rem); color: var(--text-main); margin-bottom: 1rem; }
@@ -502,7 +502,7 @@
         }
         .promotion-card { background: var(--card-bg); padding: 1.5rem; border-radius: 14px; margin-bottom: 1rem; border: 1px solid var(--border-color); }
         .promotion-card h4 {
-            font-family: var(--font-serif); font-style: italic; font-weight: 400;
+            font-family: var(--font-serif); font-weight: 400;
             color: var(--primary-color); margin-bottom: 0.5rem; font-size: 1.35rem;
         }
         .promotion-description { color: var(--text-soft); font-size: 0.92rem; line-height: 1.5; }
@@ -515,7 +515,7 @@
         .birthday-promo-btn {
             background: linear-gradient(135deg, var(--electric-rose), var(--light-caramel));
             color: var(--rich-mahogany); border: none; padding: 1rem 2rem; border-radius: 25px;
-            font-family: var(--font-serif); font-style: italic; font-size: 1.25rem; cursor: pointer;
+            font-family: var(--font-serif); font-size: 1.25rem; cursor: pointer;
             transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s;
             margin: 1rem auto; display: block; text-align: center;
             box-shadow: 0 0 25px rgba(238,183,125,0.5); position: relative; overflow: hidden;
@@ -560,13 +560,13 @@
 
         .selected-services { background: rgba(241,2,145,0.05); border: 1px solid var(--border-color); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem; }
         .selected-services h3 {
-            color: var(--primary-color); font-family: var(--font-serif); font-style: italic;
+            color: var(--primary-color); font-family: var(--font-serif);
             font-weight: 400; font-size: 1.5rem; margin-bottom: 1rem; text-align: center;
         }
         .selected-service-item { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem; border-bottom: 1px solid var(--border-color); }
         .selected-service-item:last-child { border-bottom: none; }
         .service-item-info { flex: 1; }
-        .service-item-name { font-weight: 600; color: var(--primary-color); font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; }
+        .service-item-name { font-weight: 400; color: var(--primary-color); font-family: var(--font-serif); font-size: 1.1rem; }
         .service-item-price { color: var(--text-soft); font-size: 0.9rem; }
         .service-item-actions { display: flex; align-items: center; gap: 0.5rem; }
         .remove-service-btn {
@@ -577,7 +577,6 @@
         .remove-service-btn:hover { background: var(--berry-lipstick); color: white; transform: rotate(90deg); }
         .empty-cart { text-align: center; color: var(--text-soft); padding: 2rem; font-style: italic; }
 
-        /* ==== SECCIÓN RESUMEN (Descuentos + Totales) ==== */
         .summary-section {
             background: rgba(238,183,125,0.12);
             border: 1px solid var(--light-caramel);
@@ -588,7 +587,6 @@
         .summary-section .discounts-title {
             color: var(--light-caramel);
             font-family: var(--font-serif);
-            font-style: italic;
             font-weight: 400;
             margin-bottom: 0.9rem;
             text-align: center;
@@ -601,7 +599,7 @@
         }
         .discount-item:last-child { border-bottom: none; }
         .discount-description { color: var(--light-caramel); font-family: var(--font-body); font-size: 0.9rem; }
-        .discount-amount { color: var(--light-caramel); font-weight: bold; font-family: var(--font-serif); font-style: italic; }
+        .discount-amount { color: var(--light-caramel); font-weight: bold; font-family: var(--font-serif); }
 
         .summary-section .final-total {
             text-align: right;
@@ -609,7 +607,6 @@
             padding-top: 0.7rem;
             border-top: 2px solid var(--light-caramel);
             font-family: var(--font-serif);
-            font-style: italic;
             font-size: 1.4rem;
             color: var(--light-caramel);
         }
@@ -619,16 +616,12 @@
             padding-top: 0;
             border-top: none;
             font-family: var(--font-body);
-            font-style: normal;
             font-size: 0.88rem;
             font-weight: 400;
             color: var(--text-soft);
             opacity: 0.8;
         }
 
-        /* ============================================
-           SECCIÓN DE PAGO EN LÍNEA
-           ============================================ */
         .payment-options {
             background: linear-gradient(135deg, rgba(241,2,145,0.10), rgba(255,146,193,0.05));
             border: 1.5px solid var(--primary-color);
@@ -650,7 +643,7 @@
             border-bottom: 1px dashed var(--border-color);
         }
         .payment-title {
-            font-family: var(--font-serif); font-style: italic; font-weight: 400;
+            font-family: var(--font-serif); font-weight: 400;
             font-size: 1.4rem; color: var(--primary-color);
         }
         .payment-total {
@@ -662,6 +655,84 @@
             font-size: 1.25rem; font-family: var(--font-body);
             text-shadow: 0 0 15px var(--glow);
         }
+
+        .copy-amount-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 1.05rem 1.2rem;
+            margin-bottom: 1.1rem;
+            background: linear-gradient(135deg, var(--electric-rose) 0%, var(--berry-lipstick) 100%);
+            border: 2px solid rgba(255, 243, 242, 0.35);
+            border-radius: 14px;
+            color: #FFF3F2;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .35s, filter .3s;
+            box-shadow:
+                0 10px 28px -8px rgba(241, 2, 145, 0.7),
+                0 4px 12px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            animation: copyBtnPulse 2.5s ease-in-out infinite;
+        }
+        html[data-theme="light"] .copy-amount-btn {
+            box-shadow:
+                0 10px 28px -8px rgba(241, 2, 145, 0.55),
+                0 4px 12px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .copy-amount-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transition: left .7s cubic-bezier(.2,.8,.2,1);
+            pointer-events: none;
+        }
+        .copy-amount-btn:hover::before { left: 100%; }
+        .copy-amount-btn:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow:
+                0 16px 38px -8px rgba(241, 2, 145, 0.85),
+                0 6px 16px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            filter: brightness(1.08);
+            animation: none;
+        }
+        .copy-amount-btn:active { transform: translateY(-1px) scale(0.99); }
+        .copy-amount-btn svg { width: 20px; height: 20px; flex-shrink: 0; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3)); }
+        .copy-amount-btn span { position: relative; z-index: 1; }
+
+        @keyframes copyBtnPulse {
+            0%, 100% {
+                box-shadow: 0 10px 28px -8px rgba(241, 2, 145, 0.7), 0 4px 12px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 0 0 rgba(241, 2, 145, 0.5);
+            }
+            50% {
+                box-shadow: 0 10px 28px -8px rgba(241, 2, 145, 0.7), 0 4px 12px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 0 8px rgba(241, 2, 145, 0);
+            }
+        }
+        .copy-amount-btn.copied {
+            background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+            animation: none;
+            box-shadow: 0 10px 28px -8px rgba(46, 125, 50, 0.7), 0 4px 12px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        .copy-amount-btn.copied svg { animation: checkBounce .5s cubic-bezier(.2,.8,.2,1); }
+        @keyframes checkBounce {
+            0% { transform: scale(0.5) rotate(-10deg); }
+            50% { transform: scale(1.3) rotate(5deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+
         .payment-buttons {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -684,20 +755,15 @@
             transition: left .6s ease; pointer-events: none;
         }
         .payment-btn:hover::before { left: 100%; }
-
-        /* Indicador de método de pago seleccionado */
         .payment-btn.selected-method,
         .payment-transfer-btn.selected-method {
-            box-shadow:
-                0 0 0 3px rgba(241, 2, 145, 0.7),
-                0 12px 28px -8px rgba(241, 2, 145, 0.65);
+            box-shadow: 0 0 0 3px rgba(241, 2, 145, 0.7), 0 12px 28px -8px rgba(241, 2, 145, 0.65);
             transform: translateY(-2px);
         }
         .payment-btn.selected-method::after,
         .payment-transfer-btn.selected-method::after {
             content: "✓";
-            position: absolute;
-            top: 6px; right: 8px;
+            position: absolute; top: 6px; right: 8px;
             font-size: 0.7rem; font-weight: 800;
             color: #FFFFFF;
             background: rgba(241, 2, 145, 0.9);
@@ -709,272 +775,94 @@
             animation: checkBadge .35s ease;
         }
         .payment-transfer-btn { position: relative; }
-        @keyframes checkBadge {
-            0% { transform: scale(0); }
-            60% { transform: scale(1.2); }
-            100% { transform: scale(1); }
-        }
+        @keyframes checkBadge { 0% { transform: scale(0); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
 
-        .payment-mp {
-            background: linear-gradient(135deg, #009EE3 0%, #0077B5 100%);
-            color: #FFFFFF;
-            box-shadow: 0 8px 22px -8px rgba(0, 158, 227, 0.6);
-        }
-        .payment-mp:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 14px 32px -8px rgba(0, 158, 227, 0.75);
-            filter: brightness(1.08);
-        }
-        .payment-pp {
-            background: linear-gradient(135deg, #FFC439 0%, #FFB400 100%);
-            color: #003087;
-            box-shadow: 0 8px 22px -8px rgba(255, 196, 57, 0.65);
-        }
-        .payment-pp:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 14px 32px -8px rgba(255, 196, 57, 0.85);
-            filter: brightness(1.05);
-        }
+        .payment-mp { background: linear-gradient(135deg, #009EE3 0%, #0077B5 100%); color: #FFFFFF; box-shadow: 0 8px 22px -8px rgba(0, 158, 227, 0.6); }
+        .payment-mp:hover { transform: translateY(-3px); box-shadow: 0 14px 32px -8px rgba(0, 158, 227, 0.75); filter: brightness(1.08); }
+        .payment-pp { background: linear-gradient(135deg, #FFC439 0%, #FFB400 100%); color: #003087; box-shadow: 0 8px 22px -8px rgba(255, 196, 57, 0.65); }
+        .payment-pp:hover { transform: translateY(-3px); box-shadow: 0 14px 32px -8px rgba(255, 196, 57, 0.85); filter: brightness(1.05); }
         .payment-pp svg { width: 22px; height: 22px; flex-shrink: 0; }
-
-        .payment-ap {
-            background: #F5F7F3;
-            color: #1a1a1a;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.2);
-        }
-        .payment-ap:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.3);
-            filter: brightness(0.97);
-        }
-        html[data-theme="dark"] .payment-ap {
-            border-color: rgba(255, 255, 255, 0.14);
-        }
-        .payment-ap .payment-ap-logo {
-            max-height: 24px;
-            width: auto;
-            object-fit: contain;
-            display: block;
-        }
+        .payment-ap { background: #F5F7F3; color: #1a1a1a; border: 1px solid rgba(0, 0, 0, 0.08); box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.2); }
+        .payment-ap:hover { transform: translateY(-3px); box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.3); filter: brightness(0.97); }
+        html[data-theme="dark"] .payment-ap { border-color: rgba(255, 255, 255, 0.14); }
+        .payment-ap .payment-ap-logo { max-height: 24px; width: auto; object-fit: contain; display: block; }
 
         .payment-logo-badge {
-            background: #FFFFFF;
-            border-radius: 50%;
-            width: 26px; height: 26px;
-            display: grid;
-            place-items: center;
-            padding: 3px;
-            flex-shrink: 0;
+            background: #FFFFFF; border-radius: 50%; width: 26px; height: 26px;
+            display: grid; place-items: center; padding: 3px; flex-shrink: 0;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
         }
-        .payment-logo-badge img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-        }
+        .payment-logo-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
-        .copy-amount-btn {
-            display: flex; align-items: center; justify-content: center;
-            gap: 8px; width: 100%; padding: 0.75rem;
-            margin-bottom: 0.9rem;
-            background: transparent;
-            border: 1.5px dashed var(--primary-color);
-            border-radius: 12px;
-            color: var(--primary-color);
-            font-family: var(--font-body); font-size: 0.88rem;
-            font-weight: 500; letter-spacing: 0.3px;
-            cursor: pointer; transition: all .3s cubic-bezier(.2,.8,.2,1);
-        }
-        .copy-amount-btn:hover {
-            background: var(--border-color);
-            border-style: solid;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px -6px var(--glow);
-        }
-        .copy-amount-btn:active { transform: translateY(0) scale(.98); }
-        .copy-amount-btn.copied {
-            background: linear-gradient(135deg, var(--electric-rose), var(--berry-lipstick));
-            color: #FFF3F2; border-style: solid; border-color: transparent;
-        }
-        .copy-amount-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
-
-        /* Botón de transferencia (desplegable) */
         .payment-transfer-btn {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            padding: 0.85rem 1.2rem;
-            margin-bottom: 0.9rem;
-            background: transparent;
-            border: 1.5px dashed rgba(130, 10, 209, 0.55);
-            border-radius: 12px;
-            color: var(--primary-color);
-            font-family: var(--font-body);
-            font-size: 0.92rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all .3s cubic-bezier(.2, .8, .2, 1);
+            display: flex; align-items: center; justify-content: space-between;
+            width: 100%; padding: 0.85rem 1.2rem; margin-bottom: 0.9rem;
+            background: transparent; border: 1.5px dashed rgba(130, 10, 209, 0.55);
+            border-radius: 12px; color: var(--primary-color);
+            font-family: var(--font-body); font-size: 0.92rem; font-weight: 600;
+            cursor: pointer; transition: all .3s cubic-bezier(.2, .8, .2, 1);
         }
         html[data-theme="light"] .payment-transfer-btn { color: #5C0794; border-color: rgba(92, 7, 148, 0.4); }
-        .payment-transfer-btn:hover {
-            background: rgba(130, 10, 209, 0.08);
-            border-style: solid;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px -6px rgba(130, 10, 209, 0.35);
-        }
+        .payment-transfer-btn:hover { background: rgba(130, 10, 209, 0.08); border-style: solid; transform: translateY(-2px); box-shadow: 0 6px 18px -6px rgba(130, 10, 209, 0.35); }
         html[data-theme="light"] .payment-transfer-btn:hover { background: rgba(130, 10, 209, 0.06); }
-        .payment-transfer-btn .transfer-label-wrap {
-            display: flex; align-items: center; gap: 8px;
-        }
-        .payment-transfer-btn .transfer-icon {
-            font-size: 1.1rem; line-height: 1;
-        }
-        .payment-transfer-btn .transfer-chevron {
-            width: 18px;
-            height: 18px;
-            transition: transform .35s cubic-bezier(.2,.8,.2,1);
-            flex-shrink: 0;
-        }
-        .payment-transfer-btn[aria-expanded="true"] .transfer-chevron {
-            transform: rotate(180deg);
-        }
+        .payment-transfer-btn .transfer-label-wrap { display: flex; align-items: center; gap: 8px; }
+        .payment-transfer-btn .transfer-icon { font-size: 1.1rem; line-height: 1; }
+        .payment-transfer-btn .transfer-chevron { width: 18px; height: 18px; transition: transform .35s cubic-bezier(.2,.8,.2,1); flex-shrink: 0; }
+        .payment-transfer-btn[aria-expanded="true"] .transfer-chevron { transform: rotate(180deg); }
 
-        /* Panel de transferencia (oculto por defecto) */
         .transfer-panel {
             background: linear-gradient(135deg, rgba(130, 10, 209, 0.10), rgba(130, 10, 209, 0.03));
-            border: 1.5px solid rgba(130, 10, 209, 0.45);
-            border-radius: 14px;
-            padding: 1rem 1.2rem;
-            margin-bottom: 1rem;
-            position: relative;
-            overflow: hidden;
+            border: 1.5px solid rgba(130, 10, 209, 0.45); border-radius: 14px;
+            padding: 1rem 1.2rem; margin-bottom: 1rem; position: relative; overflow: hidden;
         }
-        html[data-theme="light"] .transfer-panel {
-            background: linear-gradient(135deg, rgba(130, 10, 209, 0.06), rgba(130, 10, 209, 0.02));
-            border-color: rgba(130, 10, 209, 0.35);
-        }
-        .transfer-panel:not([hidden]) {
-            animation: fadeSlideIn .4s cubic-bezier(.2,.8,.2,1);
-        }
-        @keyframes fadeSlideIn {
-            from { opacity: 0; transform: translateY(-8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        html[data-theme="light"] .transfer-panel { background: linear-gradient(135deg, rgba(130, 10, 209, 0.06), rgba(130, 10, 209, 0.02)); border-color: rgba(130, 10, 209, 0.35); }
+        .transfer-panel:not([hidden]) { animation: fadeSlideIn .4s cubic-bezier(.2,.8,.2,1); }
+        @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
         .transfer-panel::after {
-            content: "";
-            position: absolute;
-            top: -30%; right: -15%;
-            width: 130px; height: 130px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(130, 10, 209, 0.22), transparent 70%);
+            content: ""; position: absolute; top: -30%; right: -15%; width: 130px; height: 130px;
+            border-radius: 50%; background: radial-gradient(circle, rgba(130, 10, 209, 0.22), transparent 70%);
             pointer-events: none;
         }
         .transfer-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 0.8rem;
-            padding-bottom: 0.6rem;
+            display: flex; align-items: center; gap: 8px;
+            margin-bottom: 0.8rem; padding-bottom: 0.6rem;
             border-bottom: 1px dashed rgba(130, 10, 209, 0.4);
         }
         .transfer-header .transfer-icon {
-            width: 28px; height: 28px;
-            border-radius: 8px;
+            width: 28px; height: 28px; border-radius: 8px;
             background: linear-gradient(135deg, #820AD1, #5C0794);
-            display: grid;
-            place-items: center;
-            color: #FFFFFF;
-            flex-shrink: 0;
+            display: grid; place-items: center; color: #FFFFFF; flex-shrink: 0;
             box-shadow: 0 4px 12px rgba(130, 10, 209, 0.35);
         }
-        .transfer-header .transfer-title {
-            font-family: var(--font-serif);
-            font-style: italic;
-            font-weight: 400;
-            font-size: 1.1rem;
-            color: var(--primary-color);
-            letter-spacing: 0.3px;
-        }
+        .transfer-header .transfer-title { font-family: var(--font-serif); font-weight: 400; font-size: 1.1rem; color: var(--primary-color); letter-spacing: 0.3px; }
         html[data-theme="light"] .transfer-header .transfer-title { color: #5C0794; }
-        .transfer-details {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            position: relative;
-            z-index: 1;
-        }
+        .transfer-details { display: flex; flex-direction: column; gap: 6px; position: relative; z-index: 1; }
         .transfer-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 6px 8px;
-            border-radius: 8px;
-            transition: background .25s;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; padding: 6px 8px; border-radius: 8px; transition: background .25s;
         }
         .transfer-row:hover { background: rgba(130, 10, 209, 0.08); }
         html[data-theme="light"] .transfer-row:hover { background: rgba(130, 10, 209, 0.05); }
-        .transfer-label {
-            font-family: var(--font-body);
-            font-size: 0.78rem;
-            color: var(--text-soft);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            font-weight: 500;
-            flex-shrink: 0;
-            min-width: 80px;
-        }
-        .transfer-value {
-            font-family: var(--font-body);
-            font-size: 0.92rem;
-            color: var(--text-main);
-            font-weight: 500;
-            flex: 1;
-            word-break: break-all;
-            text-align: left;
-        }
-        .transfer-account {
-            font-family: "SF Mono", "Consolas", monospace;
-            letter-spacing: 0.5px;
-            font-weight: 600;
-        }
+        .transfer-label { font-family: var(--font-body); font-size: 0.78rem; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 500; flex-shrink: 0; min-width: 80px; }
+        .transfer-value { font-family: var(--font-body); font-size: 0.92rem; color: var(--text-main); font-weight: 500; flex: 1; word-break: break-all; text-align: left; }
+        .transfer-account { font-family: "SF Mono", "Consolas", monospace; letter-spacing: 0.5px; font-weight: 600; }
         .copy-field-btn {
-            background: transparent;
-            border: 1px solid rgba(130, 10, 209, 0.5);
-            color: #820AD1;
-            border-radius: 8px;
-            width: 30px; height: 30px;
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-            transition: all .25s cubic-bezier(.2,.8,.2,1);
-            flex-shrink: 0;
+            background: transparent; border: 1px solid rgba(130, 10, 209, 0.5); color: #820AD1;
+            border-radius: 8px; width: 30px; height: 30px; display: grid; place-items: center;
+            cursor: pointer; transition: all .25s cubic-bezier(.2,.8,.2,1); flex-shrink: 0;
         }
         html[data-theme="light"] .copy-field-btn { color: #5C0794; border-color: rgba(92, 7, 148, 0.4); }
-        .copy-field-btn:hover {
-            background: rgba(130, 10, 209, 0.15);
-            border-color: #820AD1;
-            transform: scale(1.08);
-        }
+        .copy-field-btn:hover { background: rgba(130, 10, 209, 0.15); border-color: #820AD1; transform: scale(1.08); }
         html[data-theme="light"] .copy-field-btn:hover { background: rgba(92, 7, 148, 0.1); }
         .copy-field-btn svg { width: 14px; height: 14px; }
-        .copy-field-btn.copied {
-            background: #820AD1;
-            color: #FFFFFF;
-            border-color: transparent;
-        }
+        .copy-field-btn.copied { background: #820AD1; color: #FFFFFF; border-color: transparent; }
         .copy-field-btn.copied svg { animation: checkPop .35s ease; }
         @keyframes checkPop { 0% { transform: scale(0.7); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
 
         .payment-instructions {
-            font-family: var(--font-body); font-size: 0.82rem;
-            color: var(--text-soft); text-align: center; line-height: 1.5;
-            margin: 0; padding: 0.7rem 0.5rem 0;
-            border-top: 1px dashed var(--border-color);
-            opacity: 0.9;
+            font-family: var(--font-body); font-size: 0.82rem; color: var(--text-soft);
+            text-align: center; line-height: 1.5; margin: 0; padding: 0.7rem 0.5rem 0;
+            border-top: 1px dashed var(--border-color); opacity: 0.9;
         }
         .payment-instructions strong { color: var(--primary-color); font-weight: 600; }
 
@@ -987,6 +875,7 @@
             .payment-total strong { font-size: 1.1rem; }
             .transfer-label { font-size: 0.72rem; min-width: 70px; }
             .transfer-value { font-size: 0.85rem; }
+            .copy-amount-btn { font-size: 0.92rem; padding: 0.95rem 1rem; }
         }
         @media (max-width: 420px) {
             .payment-buttons { grid-template-columns: 1fr; }
@@ -1003,17 +892,9 @@
 
         .confirmation-messages { margin-top: 1.5rem; }
         .loading { display: none; text-align: center; padding: 1rem; color: var(--primary-color); font-family: var(--font-body); }
-        .success-message {
-            display: none; background: rgba(100,200,100,0.10);
-            border: 1px solid #4caf50; border-radius: 10px; padding: 1rem;
-            text-align: center; font-family: var(--font-body); color: #2e7d32;
-        }
+        .success-message { display: none; background: rgba(100,200,100,0.10); border: 1px solid #4caf50; border-radius: 10px; padding: 1rem; text-align: center; font-family: var(--font-body); color: #2e7d32; }
         html:not([data-theme="light"]) .success-message { color: #a5d6a7; }
-        .error-message {
-            display: none; background: rgba(200,50,50,0.10);
-            border: 1px solid #c62828; border-radius: 10px; padding: 1rem;
-            text-align: center; font-family: var(--font-body); color: #c62828;
-        }
+        .error-message { display: none; background: rgba(200,50,50,0.10); border: 1px solid #c62828; border-radius: 10px; padding: 1rem; text-align: center; font-family: var(--font-body); color: #c62828; }
 
         .comments-section {
             margin-top: 3rem; padding: 2rem 1.5rem; background: var(--card-bg);
@@ -1021,59 +902,250 @@
             backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
             box-shadow: var(--shadow-lux);
         }
-        .comment-form {
-            background: rgba(241,2,145,0.05); padding: 2rem;
-            border-radius: 16px; margin-bottom: 2rem; border: 1px solid var(--border-color);
-        }
-        .comment-form h3 {
-            color: var(--primary-color); font-family: var(--font-serif); font-style: italic;
-            font-weight: 400; margin-bottom: 1.5rem; text-align: center; font-size: 1.8rem;
-        }
+        .comment-form { background: rgba(241,2,145,0.05); padding: 2rem; border-radius: 16px; margin-bottom: 2rem; border: 1px solid var(--border-color); }
+        .comment-form h3 { color: var(--primary-color); font-family: var(--font-serif); font-weight: 400; margin-bottom: 1.5rem; text-align: center; font-size: 1.8rem; }
         .form-row { display: flex; gap: 1rem; margin-bottom: 1rem; }
         .form-row .form-group { flex: 1; margin-bottom: 0; }
         .comments-list { display: grid; gap: 1.5rem; margin-top: 2rem; }
-        .comment-header {
-            display: flex; justify-content: space-between; align-items: flex-start;
-            margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;
-        }
+        .comment-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
         .comment-header > div:first-child { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-        .comment-author { font-weight: 600; color: var(--primary-color); font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; }
+        .comment-author { font-weight: 400; color: var(--primary-color); font-family: var(--font-serif); font-size: 1.05rem; }
         .comment-date { color: var(--text-soft); font-size: 0.8rem; }
         .comment-text { color: var(--text-soft); line-height: 1.55; }
-        .anonymous-badge {
-            background: var(--primary-color); color: var(--dark-bg);
-            padding: 0.2rem 0.5rem; border-radius: 10px; font-size: 0.7rem;
-            margin-left: 0.5rem; font-family: var(--font-body);
-        }
+        .anonymous-badge { background: var(--primary-color); color: var(--dark-bg); padding: 0.2rem 0.5rem; border-radius: 10px; font-size: 0.7rem; margin-left: 0.5rem; font-family: var(--font-body); }
         .empty-comments, .loading-comments { text-align: center; color: var(--text-soft); padding: 2rem; font-style: italic; }
-        .location-badge {
-            background: var(--primary-color); color: var(--dark-bg);
-            padding: 0.2rem 0.5rem; border-radius: 10px; font-size: 0.7rem;
-            margin-left: 0.5rem; font-family: var(--font-body);
-        }
+        .location-badge { background: var(--primary-color); color: var(--dark-bg); padding: 0.2rem 0.5rem; border-radius: 10px; font-size: 0.7rem; margin-left: 0.5rem; font-family: var(--font-body); }
 
-        footer {
-            background: var(--medium-bg); padding: 2rem 0 1rem; margin-top: 3rem;
-            border-top: 1px solid var(--border-color); position: relative; z-index: 1;
-            transition: background .6s;
-        }
+        footer { background: var(--medium-bg); padding: 2rem 0 1rem; margin-top: 3rem; border-top: 1px solid var(--border-color); position: relative; z-index: 1; transition: background .6s; }
         .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
-        .footer-section h3 {
-            margin-bottom: 1rem; font-family: var(--font-serif); font-style: italic;
-            font-weight: 400; color: var(--primary-color);
-            font-size: clamp(1.2rem, 2.5vw, 1.5rem);
-        }
+        .footer-section h3 { margin-bottom: 1rem; font-family: var(--font-serif); font-weight: 400; color: var(--primary-color); font-size: clamp(1.2rem, 2.5vw, 1.5rem); }
         .footer-section p { margin-bottom: 0.7rem; font-family: var(--font-body); color: var(--text-soft); font-size: 0.9rem; }
         .social-link { color: var(--primary-color); text-decoration: underline; transition: all .3s; }
         .social-link:hover { color: var(--electric-rose); text-shadow: 0 0 12px var(--glow); }
-        .footer-bottom {
-            text-align: center; padding-top: 1.5rem; border-top: 1px solid var(--border-color);
-            font-family: var(--font-body); color: var(--text-soft); font-size: 0.85rem;
-        }
+        .footer-bottom { text-align: center; padding-top: 1.5rem; border-top: 1px solid var(--border-color); font-family: var(--font-body); color: var(--text-soft); font-size: 0.85rem; }
 
         .reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
         .reveal.in-view { opacity: 1; transform: translateY(0); }
         :focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; border-radius: 6px; }
+
+        /* ============================================
+           CARRITO FLOTANTE (Botón pequeño)
+           ============================================ */
+        .floating-cart-btn {
+            position: fixed; bottom: 24px; right: 24px; z-index: 900;
+            width: 62px; height: 62px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--electric-rose), var(--berry-lipstick));
+            border: 2px solid rgba(255, 243, 242, 0.4);
+            color: #FFF3F2; cursor: pointer; display: grid; place-items: center;
+            box-shadow: 0 12px 32px -8px rgba(241, 2, 145, 0.65), 0 4px 12px rgba(0,0,0,0.15);
+            opacity: 0; visibility: hidden; transform: translateY(40px) scale(.7);
+            pointer-events: none;
+            transition: opacity .4s cubic-bezier(.2,.8,.2,1), transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .35s, visibility .4s;
+        }
+        .floating-cart-btn.visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: auto; }
+        .floating-cart-btn:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 18px 40px -10px rgba(241, 2, 145, 0.85), 0 6px 16px rgba(0,0,0,0.2); }
+        .floating-cart-btn svg { width: 27px; height: 27px; }
+        .floating-cart-btn .cart-badge {
+            position: absolute; top: -4px; right: -4px; background: #FFFFFF; color: var(--electric-rose);
+            min-width: 24px; height: 24px; border-radius: 12px; padding: 0 6px;
+            font-family: var(--font-body); font-weight: 800; font-size: 0.75rem;
+            display: flex; align-items: center; justify-content: center;
+            border: 2px solid var(--electric-rose); line-height: 1;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .floating-cart-btn .cart-badge.bump { animation: bumpBadge .5s cubic-bezier(.2,.8,.2,1); }
+        @keyframes bumpBadge { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.5); } 70% { transform: scale(0.85); } }
+
+        /* ============================================
+           CARRITO MODAL (Rediseñado tipo imagen)
+           ============================================ */
+        .cart-drawer-overlay {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            z-index: 950; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s;
+        }
+        .cart-drawer-overlay.open { opacity: 1; visibility: visible; }
+
+        .cart-drawer {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -46%) scale(0.95);
+            width: min(400px, calc(100% - 32px));
+            max-height: 85vh;
+            background: var(--medium-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 32px;
+            z-index: 960;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .3s, visibility .3s;
+            box-shadow: 0 40px 100px -20px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05) inset;
+            overflow: hidden;
+        }
+        html[data-theme="light"] .cart-drawer {
+            background: #F7F4F2;
+            box-shadow: 0 40px 100px -20px rgba(137, 35, 91, 0.3), 0 0 0 1px rgba(0,0,0,0.05) inset;
+        }
+        .cart-drawer.open {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-drawer-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1.5rem 1.5rem 1rem; flex-shrink: 0;
+        }
+        .cart-drawer-header h3 {
+            font-family: var(--font-body); font-weight: 600; font-size: 1.4rem;
+            color: var(--text-main); margin: 0; letter-spacing: -0.3px;
+            display: flex; align-items: baseline; gap: 6px;
+        }
+        .cart-drawer-header h3 span {
+            font-family: var(--font-body); font-weight: 400; font-size: 0.9rem;
+            color: var(--text-soft);
+        }
+        .cart-drawer-close {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: transparent; border: none;
+            color: var(--text-main); font-size: 1.5rem; cursor: pointer;
+            display: grid; place-items: center; transition: all .25s; line-height: 1;
+        }
+        .cart-drawer-close:hover { background: rgba(150, 150, 150, 0.15); transform: rotate(90deg); }
+
+        .cart-drawer-topbar {
+            padding: 0 1.5rem 0.8rem;
+        }
+        .cart-drawer-topbar-inner {
+            background: var(--card-bg);
+            border-radius: 16px; padding: 0.8rem 1rem;
+            display: flex; align-items: center; gap: 8px;
+            font-family: var(--font-body); font-size: 0.9rem; color: var(--text-main);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        html[data-theme="light"] .cart-drawer-topbar-inner { background: #FFFFFF; }
+        .cart-drawer-topbar-inner svg { width: 18px; height: 18px; color: var(--text-soft); }
+
+        .cart-drawer-body {
+            flex: 1; overflow-y: auto; padding: 0 1.5rem 1.5rem;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .cart-drawer-body::-webkit-scrollbar { width: 4px; }
+        .cart-drawer-body::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+
+        .cart-drawer-empty {
+            text-align: center; color: var(--text-soft); font-style: italic;
+            padding: 3rem 1rem; font-family: var(--font-body); font-size: 1rem;
+        }
+
+        /* Tarjeta individual de item */
+        .cart-drawer-item {
+            display: flex; gap: 12px; align-items: center;
+            background: var(--card-bg); border-radius: 20px;
+            padding: 10px; border: 1px solid var(--border-color);
+            transition: transform .2s;
+        }
+        html[data-theme="light"] .cart-drawer-item { background: #FFFFFF; border-color: transparent; }
+
+        .cart-item-thumb {
+            width: 64px; height: 64px; border-radius: 14px;
+            background: linear-gradient(135deg, rgba(241,2,145,0.1), rgba(255,146,193,0.15));
+            display: grid; place-items: center; font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+        html[data-theme="light"] .cart-item-thumb { background: #F5F0E9; }
+
+        .cart-drawer-item-info {
+            flex: 1; min-width: 0; display: flex; flex-direction: column;
+            justify-content: center;
+        }
+        .cart-drawer-item-name {
+            font-family: var(--font-body); font-weight: 600; font-size: 0.92rem;
+            color: var(--text-main); line-height: 1.2; margin-bottom: 4px;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .cart-drawer-item-price {
+            font-family: var(--font-body); font-size: 0.82rem; color: var(--text-soft);
+            margin-bottom: 8px;
+        }
+        .cart-drawer-item-qty {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--light-bg); border-radius: 20px; padding: 3px 8px;
+            width: fit-content;
+        }
+        html[data-theme="light"] .cart-drawer-item-qty { background: #F5F0E9; }
+        .cart-drawer-qty-btn {
+            background: transparent; border: none; color: var(--text-main);
+            width: 20px; height: 20px; display: grid; place-items: center;
+            cursor: pointer; font-size: 1.1rem; font-weight: 500; transition: transform .2s;
+        }
+        .cart-drawer-qty-btn:hover { transform: scale(1.2); }
+        .cart-drawer-qty-display {
+            font-family: var(--font-body); font-weight: 600; font-size: 0.85rem;
+            color: var(--text-main); min-width: 14px; text-align: center;
+        }
+
+        .cart-item-price-total {
+            font-family: var(--font-body); font-weight: 700; font-size: 1rem;
+            color: var(--text-main); margin-bottom: 4px;
+        }
+
+        .cart-item-action {
+            display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between;
+            height: 64px; flex-shrink: 0; gap: 4px;
+        }
+
+        .cart-drawer-remove {
+            background: rgba(213, 48, 109, 0.15); border: none;
+            color: var(--berry-lipstick); border-radius: 14px;
+            width: 38px; height: 38px; cursor: pointer;
+            display: grid; place-items: center; transition: all .25s;
+        }
+        html[data-theme="light"] .cart-drawer-remove { background: #FFE5E5; color: #E53935; }
+        .cart-drawer-remove:hover { background: var(--berry-lipstick); color: #FFFFFF; transform: scale(1.05); }
+        .cart-drawer-remove svg { width: 18px; height: 18px; }
+
+        /* Footer del modal */
+        .cart-drawer-footer {
+            padding: 1rem 1.5rem 1.5rem; flex-shrink: 0;
+            background: transparent;
+        }
+        .cart-drawer-payment-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0.8rem 0; border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1rem; font-family: var(--font-body); font-size: 0.95rem;
+            color: var(--text-main);
+        }
+        .cart-drawer-payment-row span { display: flex; align-items: center; gap: 6px; font-weight: 500; }
+        .cart-drawer-payment-row svg { width: 16px; height: 16px; color: var(--text-soft); }
+
+        .cart-drawer-checkout {
+            width: 100%; padding: 1.1rem 1.5rem;
+            background: var(--text-main); color: var(--dark-bg);
+            border: none; border-radius: 999px;
+            font-family: var(--font-body); font-weight: 600; font-size: 1.1rem;
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .35s, background .3s;
+            box-shadow: 0 10px 24px -8px rgba(0,0,0,0.3);
+        }
+        .cart-drawer-checkout:hover {
+            transform: translateY(-2px); box-shadow: 0 15px 30px -8px rgba(0,0,0,0.4);
+        }
+        .cart-drawer-checkout:disabled {
+            opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none;
+        }
+        html[data-theme="light"] .cart-drawer-checkout {
+            background: #000000; color: #FFFFFF;
+        }
+        html[data-theme="dark"] .cart-drawer-checkout {
+            background: #FFFFFF; color: #000000;
+        }
+
+        .cart-drawer-total-inline {
+            font-weight: 700;
+        }
 
         @media (max-width: 1100px) {
             .nav-brand .brand-tag { display: none; }
@@ -1137,6 +1209,20 @@
             .service-actions { flex-direction: column; gap: 0.8rem; }
             .payment-options { padding: 1.2rem; }
             .summary-section { padding: 1rem 1.2rem; }
+
+            .floating-cart-btn { bottom: 16px; right: 16px; width: 56px; height: 56px; }
+            .floating-cart-btn svg { width: 23px; height: 23px; }
+            .floating-cart-btn .cart-badge { min-width: 22px; height: 22px; font-size: 0.7rem; }
+
+            .cart-drawer { width: calc(100% - 20px); border-radius: 24px; max-height: 90vh; }
+            .cart-drawer-header { padding: 1.2rem 1.2rem 0.8rem; }
+            .cart-drawer-header h3 { font-size: 1.2rem; }
+            .cart-drawer-body { padding: 0 1.2rem 1.2rem; }
+            .cart-drawer-footer { padding: 1rem 1.2rem 1.2rem; }
+            .cart-drawer-item { padding: 8px; }
+            .cart-item-thumb { width: 56px; height: 56px; font-size: 1.5rem; }
+            .cart-drawer-item-name { font-size: 0.85rem; }
+            .cart-drawer-checkout { padding: 1rem 1.2rem; font-size: 1rem; }
         }
         @media (max-width: 360px) {
             .nav-brand .brand-name { font-size: 0.95rem; }
@@ -1152,6 +1238,7 @@
             }
             .afrodyta-atmosphere::before, .afrodyta-stars, .tarot-bg-card { animation: none !important; }
             .reveal { opacity: 1 !important; transform: none !important; }
+            .copy-amount-btn { animation: none !important; }
         }
     </style>
 </head>
@@ -1239,7 +1326,7 @@
                     </ul>
                 </div>
             </div>
-            <div style="text-align: center; margin-top: 2rem; font-family: var(--font-serif); font-style: italic; color: var(--text-soft); font-size: 1.1rem;">
+            <div style="text-align: center; margin-top: 2rem; font-family: var(--font-serif); color: var(--text-soft); font-size: 1.1rem;">
                 <p>11:11 &nbsp; | &nbsp; @Afrody.ta_tt</p>
             </div>
         </section>
@@ -1312,28 +1399,22 @@
             </div>
         </section>
 
-        <!-- ============================================
-             PESTAÑA AGENDAR (REESTRUCTURADA)
-             ============================================ -->
         <section id="cita" class="tab-content">
             <h2 class="section-title reveal">Agenda tu cita</h2>
             <p class="section-subtitle reveal">Completa el formulario y nos pondremos en contacto contigo para confirmar tu sesión</p>
             <div class="appointment-form">
                 <form id="appointmentForm" novalidate>
 
-                    <!-- 1. SERVICIOS SELECCIONADOS -->
                     <div class="selected-services" id="selectedServices">
                         <h3>🛒 Servicios Seleccionados</h3>
                         <div class="empty-cart" id="emptyCart">No hay servicios seleccionados. Agrega servicios desde la pestaña "Servicios".</div>
                         <div id="servicesList"></div>
                     </div>
 
-                    <!-- 2. IMPORTANTE -->
                     <div class="location-note">
                         <strong>✨ Importante:</strong> Todas las consultas son en línea vía WhatsApp. Nos pondremos en contacto contigo para coordinar el horario.
                     </div>
 
-                    <!-- 3. FORMULARIO -->
                     <div class="form-group">
                         <label for="name">Nombre completo *</label>
                         <input type="text" id="name" class="form-control" placeholder="Ej. María Fernanda López" autocomplete="name" required>
@@ -1377,7 +1458,6 @@
                         <textarea id="comments" class="form-control" placeholder="Cuéntanos más sobre tu situación, preguntas específicas o cualquier información que consideres relevante..."></textarea>
                     </div>
 
-                    <!-- 4. RESUMEN: DESCUENTOS + TOTALES -->
                     <div class="summary-section" id="summarySection" style="display: none;">
                         <div class="discounts-title" id="discountsTitle" style="display: none;">🎉 Descuentos Aplicados</div>
                         <div id="discountsList"></div>
@@ -1385,12 +1465,16 @@
                         <div class="cart-total" id="cartTotal">Subtotal: <span id="totalAmount">$0 MXN</span></div>
                     </div>
 
-                    <!-- 5. PAGO EN LÍNEA -->
                     <div class="payment-options" id="paymentOptions" style="display: none;">
                         <div class="payment-header">
                             <span class="payment-title">💳 Pagar en línea</span>
                             <span class="payment-total">Total a pagar: <strong id="paymentTotalDisplay">$0 MXN</strong></span>
                         </div>
+
+                        <button type="button" class="copy-amount-btn" id="copyAmountBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <span id="copyAmountText">📋 Copiar monto exacto</span>
+                        </button>
 
                         <div class="payment-buttons">
                             <a href="https://link.mercadopago.com.mx/abservices" target="_blank" rel="noopener noreferrer" class="payment-btn payment-mp" data-payment-method="Mercado Pago" aria-label="Pagar con Mercado Pago">
@@ -1408,11 +1492,6 @@
                                 <span>AstroPay</span>
                             </a>
                         </div>
-
-                        <button type="button" class="copy-amount-btn" id="copyAmountBtn">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                            <span id="copyAmountText">Copiar monto exacto</span>
-                        </button>
 
                         <button type="button" class="payment-transfer-btn" id="transferToggleBtn" data-payment-method="Transferencia bancaria" aria-expanded="false" aria-controls="transferPanel">
                             <span class="transfer-label-wrap">
@@ -1458,10 +1537,8 @@
                         </p>
                     </div>
 
-                    <!-- 6. BOTÓN DE AGENDAR (AL FINAL) -->
                     <button type="submit" class="btn" style="width: 100%; font-size: 1.05rem; padding: 1rem;" id="submitButton">Enviar solicitud de cita</button>
 
-                    <!-- 7. MENSAJES DE CONFIRMACIÓN -->
                     <div class="confirmation-messages">
                         <div class="loading" id="loadingMessage">Enviando tu solicitud...</div>
                         <div class="success-message" id="successMessage">¡Gracias! Tu solicitud ha sido enviada correctamente. Nos pondremos en contacto contigo en un plazo de 24 horas.</div>
@@ -1537,6 +1614,47 @@
         </div>
     </footer>
 
+    <button class="floating-cart-btn" id="floatingCartBtn" aria-label="Ver carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+
+    <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Carrito de compras">
+        <div class="cart-drawer-header">
+            <h3>cart <span id="cartItemCount">0</span> items</h3>
+            <button class="cart-drawer-close" id="cartDrawerClose" type="button" aria-label="Cerrar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="cart-drawer-topbar">
+            <div class="cart-drawer-topbar-inner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Tus lecturas seleccionadas</span>
+            </div>
+        </div>
+        <div class="cart-drawer-body" id="cartDrawerBody">
+            <div class="cart-drawer-empty">Tu carrito está vacío 🛒</div>
+        </div>
+        <div class="cart-drawer-footer">
+            <div class="cart-drawer-payment-row">
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                    Pago en línea
+                </span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <button class="cart-drawer-checkout" id="cartDrawerCheckout" type="button">
+                <span>Pagar</span>
+                <span class="cart-drawer-total-inline" id="cartDrawerTotal">$0 MXN</span>
+            </button>
+        </div>
+    </aside>
+
     <script>
         const SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz0FfyZyxVbg8kFmJbprhNwlTYDNFVHpSj8CMpWL0yVRQ2HvOui_h4QoIhIW0wOaz8/exec';
         const EXCHANGE_RATE = 19;
@@ -1578,6 +1696,9 @@
             error: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`
         };
         const CLOSE_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+        const COPY_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+        const CHECK_ICON_LG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+        const TRASH_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>`;
 
         function showToast(type, title, description, duration = 3800) {
             const container = document.getElementById('toastContainer');
@@ -1611,7 +1732,7 @@
                 const titles = { success: 'Listo', warning: 'Atención', info: 'Información', error: 'Algo salió mal' };
                 titleText = titles[t];
             }
-            const clean = message.replace(/[✅❌⚠️🎁🌟📡]/g, '').trim();
+            const clean = message.replace(/[✅❌⚠️🎁🌟📡📋]/g, '').trim();
             showToast(t, titleText, clean);
         };
 
@@ -1874,6 +1995,117 @@
             updatePayPalLink();
         }
 
+        let lastCartCount = 0;
+        
+        // ✅ FUNCIÓN MODIFICADA: Solo muestra el botón si estamos en la pestaña de "servicios"
+        function updateFloatingCart() {
+            const btn = document.getElementById('floatingCartBtn');
+            const badge = document.getElementById('cartBadge');
+            if (!btn || !badge) return;
+
+            const activeTab = document.querySelector('.tab-content.active');
+            const isServicesTab = activeTab && activeTab.id === 'servicios';
+            const totalItems = selectedServices.reduce((sum, s) => sum + s.quantity, 0);
+
+            if (totalItems > 0 && isServicesTab) {
+                btn.classList.add('visible');
+                badge.textContent = totalItems > 99 ? '99+' : totalItems;
+                if (totalItems > lastCartCount) {
+                    badge.classList.remove('bump');
+                    void badge.offsetWidth;
+                    badge.classList.add('bump');
+                }
+            } else {
+                btn.classList.remove('visible');
+            }
+            lastCartCount = totalItems;
+
+            renderCartDrawer();
+        }
+
+        function getServiceEmoji(id) {
+            const emojiMap = {
+                'general': '🔮', 'general_3p': '🌙', '1p': '✨', '2p': '✨', '3p': '✨',
+                'semanal': '📅', 'mes': '🗓️', 'dia': '☀️', 'anio': '🎆',
+                'amorosa': '💖', 'herradura': '🍀', 'trabajo': '💼',
+                'economica': '💰', 'personalizada': '🌟',
+                'escudo': '🛡️', 'hora_espejo': '⏰', 'mercurio': '☿️',
+                'casi_algo': '💭', 'pareja': '💑', 'crush': '💘',
+                'ex': '💔', 'esposos': '💍', 'corazon': '❤️',
+                'amantes': '🔥', 'compatibilidad': '🧩', 'que_siente': '💌',
+                'hack_pareja': '🧿', 'tinder': '📱', 'cupido': '🏹',
+                'sexo': '🍑', 'lo_que_ve': '👁️', 'evolucion': '🌱',
+                'cumpleanos': '🎂'
+            };
+            return emojiMap[id] || '✨';
+        }
+
+        function renderCartDrawer() {
+            const body = document.getElementById('cartDrawerBody');
+            const totalEl = document.getElementById('cartDrawerTotal');
+            const checkoutBtn = document.getElementById('cartDrawerCheckout');
+            const countEl = document.getElementById('cartItemCount');
+            if (!body || !totalEl || !checkoutBtn || !countEl) return;
+
+            const totalItems = selectedServices.reduce((sum, s) => sum + s.quantity, 0);
+            countEl.textContent = totalItems;
+
+            if (selectedServices.length === 0) {
+                body.innerHTML = '<div class="cart-drawer-empty">Tu carrito está vacío 🛒</div>';
+                totalEl.textContent = formatMoney(0);
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            body.innerHTML = selectedServices.map(service => {
+                const itemTotal = service.price * service.quantity;
+                const emoji = getServiceEmoji(service.id);
+                return `
+                <div class="cart-drawer-item">
+                    <div class="cart-item-thumb">${emoji}</div>
+                    <div class="cart-drawer-item-info">
+                        <div class="cart-drawer-item-name">${service.name}</div>
+                        <div class="cart-drawer-item-price">${formatMoney(service.price)} c/u</div>
+                        <div class="cart-drawer-item-qty">
+                            <button class="cart-drawer-qty-btn" type="button" onclick="updateQuantity('${service.id}', -1)">-</button>
+                            <span class="cart-drawer-qty-display">${service.quantity}</span>
+                            <button class="cart-drawer-qty-btn" type="button" onclick="updateQuantity('${service.id}', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="cart-item-action">
+                        <div class="cart-item-price-total">${formatMoney(itemTotal)}</div>
+                        <button class="cart-drawer-remove" type="button" onclick="removeFromCart('${service.id}')" aria-label="Eliminar">
+                            ${TRASH_ICON}
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            const total = currentFinalTotal > 0 ? currentFinalTotal : selectedServices.reduce((sum, s) => sum + (s.price * s.quantity), 0);
+            totalEl.textContent = formatMoney(total);
+        }
+
+        function openCartDrawer() {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartDrawerOverlay');
+            if (!drawer || !overlay) return;
+            drawer.classList.add('open');
+            overlay.classList.add('open');
+            drawer.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCartDrawer() {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartDrawerOverlay');
+            if (!drawer || !overlay) return;
+            drawer.classList.remove('open');
+            overlay.classList.remove('open');
+            drawer.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
         function updateCartDisplay() {
             const servicesList = document.getElementById('servicesList');
             const emptyCart = document.getElementById('emptyCart');
@@ -1886,6 +2118,7 @@
                 if (summarySection) summarySection.style.display = 'none';
                 if (paymentOptions) paymentOptions.style.display = 'none';
                 currentFinalTotal = 0;
+                updateFloatingCart();
                 return;
             }
 
@@ -1921,6 +2154,8 @@
             const birthdaySection = document.getElementById('birthdaySection');
             if (hasBirthdayReading) { birthdaySection.classList.add('active'); }
             else { birthdaySection.classList.remove('active'); }
+
+            updateFloatingCart();
         }
 
         function updateServicesDisplay() {
@@ -1999,7 +2234,6 @@
             loadComments();
             updateCartDisplay();
 
-            // Tema
             const html = document.documentElement;
             const storedTheme = localStorage.getItem('afrodyta_theme');
             const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
@@ -2014,7 +2248,6 @@
                 });
             }
 
-            // Moneda
             const currencyToggle = document.getElementById('currencyToggle');
             function refreshCurrencyUI() {
                 document.querySelectorAll('.cur-opt').forEach(el => {
@@ -2029,24 +2262,45 @@
                 updateServicesDisplay();
                 updateCartDisplay();
                 updatePaymentSection();
+                updateFloatingCart();
                 showNotification(`Moneda cambiada a ${currentCurrency}`, 'info', 'Moneda');
             });
 
-            // Copiar monto
+            const floatingCartBtn = document.getElementById('floatingCartBtn');
+            const cartDrawerClose = document.getElementById('cartDrawerClose');
+            const cartDrawerOverlay = document.getElementById('cartDrawerOverlay');
+            const cartDrawerCheckout = document.getElementById('cartDrawerCheckout');
+
+            if (floatingCartBtn) floatingCartBtn.addEventListener('click', openCartDrawer);
+            if (cartDrawerClose) cartDrawerClose.addEventListener('click', closeCartDrawer);
+            if (cartDrawerOverlay) cartDrawerOverlay.addEventListener('click', closeCartDrawer);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeCartDrawer();
+            });
+
             const copyAmountBtn = document.getElementById('copyAmountBtn');
             const copyAmountText = document.getElementById('copyAmountText');
             if (copyAmountBtn) {
                 copyAmountBtn.addEventListener('click', async () => {
                     const amount = rawAmount(currentFinalTotal);
-                    try {
-                        await navigator.clipboard.writeText(amount);
+
+                    const showCopied = () => {
                         copyAmountBtn.classList.add('copied');
-                        copyAmountText.textContent = `¡Copiado! $${amount} ${currentCurrency}`;
+                        copyAmountText.textContent = `✓ ¡Copiado! $${amount} ${currentCurrency}`;
+                        const svgEl = copyAmountBtn.querySelector('svg');
+                        if (svgEl) svgEl.outerHTML = CHECK_ICON_LG;
                         showNotification(`Monto copiado: $${amount} ${currentCurrency}`, 'success', 'Copiado');
                         setTimeout(() => {
                             copyAmountBtn.classList.remove('copied');
-                            copyAmountText.textContent = 'Copiar monto exacto';
-                        }, 2500);
+                            copyAmountText.textContent = '📋 Copiar monto exacto';
+                            const svgEl2 = copyAmountBtn.querySelector('svg');
+                            if (svgEl2) svgEl2.outerHTML = COPY_ICON;
+                        }, 2600);
+                    };
+
+                    try {
+                        await navigator.clipboard.writeText(amount);
+                        showCopied();
                     } catch (err) {
                         const ta = document.createElement('textarea');
                         ta.value = amount;
@@ -2056,22 +2310,15 @@
                         ta.select();
                         try {
                             document.execCommand('copy');
-                            copyAmountBtn.classList.add('copied');
-                            copyAmountText.textContent = `¡Copiado! $${amount} ${currentCurrency}`;
-                            showNotification(`Monto copiado: $${amount} ${currentCurrency}`, 'success', 'Copiado');
-                            setTimeout(() => {
-                                copyAmountBtn.classList.remove('copied');
-                                copyAmountText.textContent = 'Copiar monto exacto';
-                            }, 2500);
+                            showCopied();
                         } catch {
-                            showNotification('No se pudo copiar.', 'error', 'Error');
+                            showNotification('No se pudo copiar. Copia manualmente el monto.', 'error', 'Error');
                         }
                         document.body.removeChild(ta);
                     }
                 });
             }
 
-            // Tracking de método de pago en botones
             document.querySelectorAll('.payment-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
                     selectedPaymentMethod = this.dataset.paymentMethod || null;
@@ -2079,7 +2326,6 @@
                 });
             });
 
-            // Toggle transferencia + tracking
             const transferToggleBtn = document.getElementById('transferToggleBtn');
             const transferPanel = document.getElementById('transferPanel');
             if (transferToggleBtn && transferPanel) {
@@ -2097,7 +2343,6 @@
                 });
             }
 
-            // Copiar campos de transferencia
             document.querySelectorAll('.copy-field-btn').forEach(btn => {
                 btn.addEventListener('click', async () => {
                     const text = btn.dataset.copy;
@@ -2134,7 +2379,6 @@
                 });
             });
 
-            // Tabs
             const tabButtons = document.querySelectorAll('.tab-button');
             const tabContents = document.querySelectorAll('.tab-content');
             const navIndicator = document.getElementById('navIndicator');
@@ -2147,6 +2391,8 @@
                 navIndicator.style.left = (btnRect.left - menuRect.left) + 'px';
                 navIndicator.style.width = btnRect.width + 'px';
             }
+            
+            // ✅ FUNCIÓN MODIFICADA: Cierra el carrito y actualiza visibilidad al cambiar de pestaña
             function switchTab(tabId) {
                 tabButtons.forEach(b => b.classList.remove('active'));
                 tabContents.forEach(c => c.classList.remove('active'));
@@ -2161,7 +2407,21 @@
                 }
                 if (window.applyReveal) window.applyReveal();
                 if (window.observeTitles) window.observeTitles();
+                
+                if (tabId !== 'servicios') {
+                    closeCartDrawer();
+                }
+                updateFloatingCart();
             }
+            window.switchTab = switchTab;
+
+            if (cartDrawerCheckout) {
+                cartDrawerCheckout.addEventListener('click', () => {
+                    closeCartDrawer();
+                    switchTab('cita');
+                });
+            }
+
             tabButtons.forEach(button => {
                 button.addEventListener('click', function() {
                     switchTab(this.getAttribute('data-tab'));
@@ -2176,7 +2436,6 @@
                 if (activeBtn && window.innerWidth > 768) moveIndicator(activeBtn);
             });
 
-            // Menú móvil
             const navToggle = document.getElementById('navToggle');
             const navShell = document.getElementById('navShell');
             navToggle.addEventListener('click', () => {
@@ -2190,7 +2449,6 @@
                 }
             });
 
-            // Servicios menú
             const serviceMenuBtns = document.querySelectorAll('.service-menu-btn');
             const serviceCategories = document.querySelectorAll('.services-category');
             serviceMenuBtns.forEach(btn => {
@@ -2203,7 +2461,6 @@
                 });
             });
 
-            // Cumpleaños
             document.getElementById('birthdayPromoBtn').addEventListener('click', function() {
                 if (this.disabled) { showNotification('❌ Ya reclamaste tu lectura de cumpleaños este año', 'warning', 'Atención'); return; }
                 const birthdayService = { id: 'cumpleanos', name: 'Lectura de Cumpleaños', price: 0, description: 'Lectura especial de cumpleaños gratis (válida 3 días antes/después)' };
@@ -2222,7 +2479,6 @@
                 else { birthdayWarning.style.display = 'none'; }
             });
 
-            // Validaciones
             const nameInput = document.getElementById('name');
             const phoneInput = document.getElementById('phone');
             const emailInput = document.getElementById('email');
@@ -2267,7 +2523,6 @@
                 setError(this, commentPhoneError, this.value.length > 0 && !validatePhone(this.value));
             });
 
-            // Submit comentario
             document.getElementById('commentForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
                 const name = commentNameInput.value.trim();
@@ -2307,7 +2562,6 @@
                 }
             });
 
-            // Submit cita
             document.getElementById('appointmentForm').addEventListener('submit', function(e) {
                 e.preventDefault();
                 const nameVal = nameInput.value.trim();
@@ -2351,7 +2605,6 @@
                     packageInfo += `\nTOTAL: ${formatMoney(finalTotal)}`;
                 }
 
-                // ✅ NUEVO: incluir método de pago en el email
                 const paymentMethodLabel = selectedPaymentMethod || 'No especificado';
                 packageInfo += `\n\nMÉTODO DE PAGO: ${paymentMethodLabel}`;
 
