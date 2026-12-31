@@ -1676,7 +1676,7 @@
         function pesos(n) { return `$${Number(n).toLocaleString('es-MX')} MXN`; }
         function mxnToUsd(n) { return (n / EXCHANGE_RATE).toFixed(2); }
         function displayPrice(n) {
-            return currentCurrency === 'USD' ? `≈ $${mxnToUsd(n)} USD` : pesos(n);
+            return currentCurrency === 'USD' ? `${mxnToUsd(n)} USD` : pesos(n);
         }
         function formatMoney(net) { return displayPrice(chargeMXN(net)); }
         function linePrice(s) { return chargeMXN(s.price) * s.quantity; }
