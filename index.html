@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -889,17 +889,6 @@
             border-radius: 10px; padding: 1rem; margin-top: 1rem;
             font-family: var(--font-body); color: var(--berry-lipstick); font-size: 0.9rem;
         }
-        .warning-note {
-            background: rgba(238, 183, 125, 0.12);
-            border: 1px solid var(--light-caramel);
-            border-radius: 10px;
-            padding: 1rem;
-            margin-bottom: 1rem;
-            font-family: var(--font-body);
-            color: var(--light-caramel);
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
 
         .confirmation-messages { margin-top: 1.5rem; }
         .loading { display: none; text-align: center; padding: 1rem; color: var(--primary-color); font-family: var(--font-body); }
@@ -926,17 +915,6 @@
         .anonymous-badge { background: var(--primary-color); color: var(--dark-bg); padding: 0.2rem 0.5rem; border-radius: 10px; font-size: 0.7rem; margin-left: 0.5rem; font-family: var(--font-body); }
         .empty-comments, .loading-comments { text-align: center; color: var(--text-soft); padding: 2rem; font-style: italic; }
         .location-badge { background: var(--primary-color); color: var(--dark-bg); padding: 0.2rem 0.5rem; border-radius: 10px; font-size: 0.7rem; margin-left: 0.5rem; font-family: var(--font-body); }
-
-        .ig-embed-wrap {
-            max-width: 540px;
-            margin: 0 auto;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-lux);
-            background: var(--card-bg);
-        }
-        .ig-embed-wrap iframe { display: block; width: 100%; background: var(--card-bg); }
 
         footer { background: var(--medium-bg); padding: 2rem 0 1rem; margin-top: 3rem; border-top: 1px solid var(--border-color); position: relative; z-index: 1; transition: background .6s; }
         .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
@@ -1372,6 +1350,7 @@
                 <button class="service-menu-btn" data-category="especiales">ESPECIALES</button>
                 <button class="service-menu-btn" data-category="promociones">PROMOCIONES</button>
             </div>
+            <p id="internationalNote" hidden style="text-align:center;margin:1rem auto;max-width:60ch">Tarifa internacional · Los precios en USD son estimados a $20 MXN por dólar. El cobro se realiza en pesos mexicanos. Tu proveedor de pago determina el cambio final.</p>
             <div class="services-category active" id="basicas"><div class="services-grid"></div></div>
             <div class="services-category" id="especiales"><div class="services-grid"></div></div>
             <div class="services-category" id="promociones">
@@ -1380,11 +1359,11 @@
                     <button class="birthday-promo-btn" id="birthdayPromoBtn">🎂 ¡Es mi cumpleaños! - Lectura gratis</button>
                     <div class="promotion-card promotion-active" id="promo3x2">
                         <h4>3x2 <span class="promotion-badge">ACTIVA</span></h4>
-                        <div class="promotion-description">Pide 3 lecturas arriba de $250 MXN y llévate una lectura gratis (valor máximo $180 MXN). <strong>Promoción permanente.</strong></div>
+                        <div class="promotion-description">Pide 3 lecturas arriba de <span data-mxn="250">$250 MXN</span> y llévate una lectura gratis (valor máximo <span data-mxn="180">$180 MXN</span>). <strong>Promoción permanente.</strong></div>
                     </div>
                     <div class="promotion-card promotion-active">
                         <h4>Lectura Gratis <span class="promotion-badge">ACTIVA</span></h4>
-                        <div class="promotion-description">En compras superiores a $500 MXN, recibe una lectura adicional gratis. <strong>Promoción permanente.</strong></div>
+                        <div class="promotion-description">En compras superiores a <span data-mxn="500">$500 MXN</span>, recibe una lectura adicional gratis. <strong>Promoción permanente.</strong></div>
                     </div>
                     <div class="promotion-card" id="promoCartaAnio">
                         <h4>Carta del Año <span class="promotion-badge" id="badgeCartaAnio">TEMPORADA</span></h4>
@@ -1412,7 +1391,7 @@
                     </div>
                     <div class="promotion-card promotion-active">
                         <h4>Te Recomendé <span class="promotion-badge">ACTIVA</span></h4>
-                        <div class="promotion-description">Trae un nuevo cliente y recibe 15% de descuento en tu próxima compra (mínimo $150 MXN). <strong>Programa de referidos permanente.</strong></div>
+                        <div class="promotion-description">Trae un nuevo cliente y recibe 15% de descuento en tu próxima compra (mínimo <span data-mxn="150">$150 MXN</span>). <strong>Programa de referidos permanente.</strong></div>
                     </div>
                 </div>
             </div>
@@ -1570,28 +1549,41 @@
             </div>
         </section>
 
-        <!-- ============================================================
-             COMENTARIOS: publicación de Instagram incrustada
-             ============================================================ -->
         <section id="comentarios" class="tab-content">
             <h2 class="section-title reveal">Comentarios y Testimonios</h2>
-            <p class="section-subtitle reveal">Comparte tu experiencia directamente en nuestra publicación de Instagram</p>
-            <div class="comments-section reveal">
-                <div class="ig-embed-wrap">
-                    <iframe
-                        src="https://www.instagram.com/p/DS1M_umDdJ_/embed"
-                        title="Publicación de Instagram de Afrody.ta Tarot"
-                        width="100%"
-                        height="720"
-                        frameborder="0"
-                        scrolling="no"
-                        allowtransparency="true"
-                        loading="lazy">
-                    </iframe>
+            <p class="section-subtitle reveal">Comparte tu experiencia o deja un mensaje anónimo</p>
+            <div class="comments-section">
+                <div class="comment-form">
+                    <h3>💬 Deja tu comentario</h3>
+                    <form id="commentForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="commentName">Nombre *</label>
+                                <input type="text" id="commentName" class="form-control" placeholder="Tu nombre" autocomplete="name" required>
+                                <span class="form-error" id="commentNameError">Solo letras y espacios.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="commentPhone">Número de teléfono *</label>
+                                <input type="tel" id="commentPhone" class="form-control" placeholder="Ej. +528334377000" autocomplete="tel" inputmode="tel" maxlength="16" required>
+                                <span class="form-error" id="commentPhoneError">Solo números y +, máximo 16.</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="commentText">Tu comentario *</label>
+                            <textarea id="commentText" class="form-control" placeholder="Comparte tu experiencia, testimonio o cualquier mensaje que quieras dejar..." required rows="5"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <div class="radio-option">
+                                <input type="checkbox" id="isAnonymous">
+                                <label for="isAnonymous">Publicar como anónimo (tu nombre y teléfono no se mostrarán)</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;" id="submitCommentBtn">Publicar comentario</button>
+                    </form>
                 </div>
-                <p style="text-align: center; margin-top: 1rem; font-family: var(--font-body); font-size: 0.85rem; color: var(--text-soft); opacity: 0.85;">
-                    💡 Los comentarios se leen y se escriben dentro de la publicación. Si haces clic en un enlace interno, se abrirá Instagram.
-                </p>
+                <div class="comments-list" id="commentsList">
+                    <div class="loading-comments">📡 Cargando comentarios...</div>
+                </div>
             </div>
         </section>
     </main>
@@ -1600,1011 +1592,1330 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>Afrody.ta Tarot</h3>
-                    <p>Lecturas precisas, íntimas y guiadas por conocimiento.</p>
-                    <p>✦ 11:11 · @Afrody.ta_tt</p>
-                </div>
-                <div class="footer-section">
                     <h3>Contacto</h3>
-                    <p>Consultas en línea vía WhatsApp.</p>
-                    <p><a class="social-link" href="https://www.instagram.com/afrody.ta_tt/" target="_blank" rel="noopener noreferrer">Instagram: @Afrody.ta_tt</a></p>
+                    <p>Email: afrody.taa@outlook.com</p>
+                    <p>Teléfono: +52 833 437 7000</p>
+                    <p>Dirección: Ciudad Madero - Tampico, Tamaulipas, México</p>
                 </div>
                 <div class="footer-section">
-                    <h3>Horarios</h3>
-                    <p>Lunes a domingo</p>
-                    <p>10:00 – 20:00 hrs</p>
+                    <h3>Horarios de Atención</h3>
+                    <p>✦ Lunes a Viernes: 8:00 - 12:00 / 20:00 - 23:00</p>
+                    <p>✦ Sábados: 7:00 - 11:00</p>
+                    <p>✦ Domingos: Cerrado</p>
                 </div>
                 <div class="footer-section">
-                    <h3>Aviso</h3>
-                    <p>El tarot es una herramienta de reflexión y autoconocimiento; no sustituye asesoría médica, legal o financiera.</p>
+                    <h3>Síguenos</h3>
+                    <p>Instagram: <a href="https://www.instagram.com/afrody.ta_tt?igsh=MTk4bTJ0bmtvMnpvbA==" class="social-link" target="_blank">@Afrody.ta_tt</a></p>
+                    <p>Canal WhatsApp: <a href="https://whatsapp.com/channel/0029VampIdu0bIdemvm4Jf25" class="social-link" target="_blank">Lectura de Cartas, Magia, Manifestación y Más</a></p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>© <span id="year"></span> Afrody.ta Tarot · Todos los derechos reservados.</p>
+                <p>&copy; 2025 AFRODYTA DESING. Todos los derechos reservados.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Carrito flotante -->
-    <button type="button" class="floating-cart-btn" id="floatingCartBtn" aria-label="Abrir carrito de servicios">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    <button class="floating-cart-btn" id="floatingCartBtn" aria-label="Ver carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
         <span class="cart-badge" id="cartBadge">0</span>
     </button>
 
-    <!-- Overlay del carrito -->
-    <div class="cart-drawer-overlay" id="cartOverlay"></div>
-
-    <!-- Modal del carrito -->
-    <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Carrito de servicios">
+    <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Carrito de compras">
         <div class="cart-drawer-header">
-            <h3>Carrito <span id="drawerCount">(0)</span></h3>
-            <button type="button" class="cart-drawer-close" id="cartClose" aria-label="Cerrar carrito">×</button>
+            <h3>cart <span id="cartItemCount">0</span> items</h3>
+            <button class="cart-drawer-close" id="cartDrawerClose" type="button" aria-label="Cerrar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
         </div>
         <div class="cart-drawer-topbar">
             <div class="cart-drawer-topbar-inner">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span>Tus lecturas seleccionadas</span>
             </div>
         </div>
-        <div class="cart-drawer-body" id="cartDrawerBody"></div>
+        <div class="cart-drawer-body" id="cartDrawerBody">
+            <div class="cart-drawer-empty">Tu carrito está vacío 🛒</div>
+        </div>
         <div class="cart-drawer-footer">
             <div class="cart-drawer-payment-row">
                 <span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-                    Total
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                    Pago en línea
                 </span>
-                <span class="cart-drawer-total-inline" id="drawerTotal">$0 MXN</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polyline points="9 18 15 12 9 6"/></svg>
             </div>
-            <button type="button" class="cart-drawer-checkout" id="cartCheckout">
-                <span>Ir a agendar</span>
-                <span id="checkoutTotal">$0 MXN</span>
+            <button class="cart-drawer-checkout" id="cartDrawerCheckout" type="button">
+                <span>Pagar</span>
+                <span class="cart-drawer-total-inline" id="cartDrawerTotal">$0 MXN</span>
             </button>
         </div>
     </aside>
 
     <script>
-    (function () {
-        'use strict';
+        const SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz0FfyZyxVbg8kFmJbprhNwlTYDNFVHpSj8CMpWL0yVRQ2HvOui_h4QoIhIW0wOaz8/exec';
+        const EXCHANGE_RATE = 20;
+        let currentCurrency = localStorage.getItem('afrodyta_currency') || 'MXN';
+        let currentFinalTotal = 0;
+        let selectedPaymentMethod = null;
 
-        /* ============================================================
-           UTILIDADES
-           ============================================================ */
-        var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
-        var $$ = function (sel, ctx) {
-            return Array.prototype.slice.call((ctx || document).querySelectorAll(sel));
+        const PAYPAL_ME_USERNAME = 'abigayd';
+
+        // International price in whole MXN. Budget for standard fees and VAT once per order.
+        function internationalPrice(net) {
+            if (net <= 0) return 0;
+            return Math.ceil((Number(net) + 4 * 1.16) / (1 - 0.0445 * 1.16));
+        }
+        function chargeMXN(net) {
+            return currentCurrency === 'USD' ? internationalPrice(net) : Number(net);
+        }
+        function pesos(n) { return `$${Number(n).toLocaleString('es-MX')} MXN`; }
+        function mxnToUsd(n) { return (n / EXCHANGE_RATE).toFixed(2); }
+        function displayPrice(n) {
+            return currentCurrency === 'USD' ? `≈ $${mxnToUsd(n)} USD` : pesos(n);
+        }
+        function formatMoney(net) { return displayPrice(chargeMXN(net)); }
+        function linePrice(s) { return chargeMXN(s.price) * s.quantity; }
+        function listedTotal() { return selectedServices.reduce((sum,s) => sum + linePrice(s),0); }
+        function rawAmount(net) { return String(chargeMXN(net)); }
+        function buildPayPalLink(net) {
+            return `https://www.paypal.me/${PAYPAL_ME_USERNAME}/${rawAmount(net)}MXN`;
+        }
+
+        const TOAST_ICONS = {
+            success: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`,
+            warning: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+            info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
+            error: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`
+        };
+        const CLOSE_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+        const COPY_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+        const CHECK_ICON_LG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+        const TRASH_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>`;
+
+        function showToast(type, title, description, duration = 3800) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <div class="toast-icon">${TOAST_ICONS[type] || TOAST_ICONS.info}</div>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    ${description ? `<div class="toast-desc">${description}</div>` : ''}
+                </div>
+                <button class="toast-close" aria-label="Cerrar">${CLOSE_ICON}</button>
+            `;
+            container.appendChild(toast);
+            const remove = () => {
+                toast.classList.add('toast-out');
+                setTimeout(() => { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 350);
+            };
+            toast.querySelector('.toast-close').addEventListener('click', remove);
+            if (duration > 0) setTimeout(remove, duration);
+        }
+        window.showNotification = function(message, type = 'info', title = '') {
+            let t = type;
+            let titleText = title;
+            if (!titleText) {
+                if (/❌|error|inválid|invál|no válid|fall/i.test(message)) t = 'error';
+                else if (/⚠️|advert|reclam|atención/i.test(message)) t = 'warning';
+                else if (/✅|éxito|gracias|agregado|bienvenid|copiad/i.test(message)) t = 'success';
+                else t = 'info';
+                const titles = { success: 'Listo', warning: 'Atención', info: 'Información', error: 'Algo salió mal' };
+                titleText = titles[t];
+            }
+            const clean = message.replace(/[✅❌⚠️🎁🌟📡📋]/g, '').trim();
+            showToast(t, titleText, clean);
         };
 
-        var EXCHANGE = 17.5; // MXN por USD
-        var currency = localStorage.getItem('afrodyta_currency') || 'MXN';
-        var currentTotalMXN = 0;
-        var birthdayActive = false;
-
-        function fmt(mxn) {
-            if (currency === 'USD') {
-                var usd = mxn / EXCHANGE;
-                return '$' + usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD';
-            }
-            return '$' + Math.round(mxn).toLocaleString('es-MX') + ' MXN';
-        }
-
-        /* ============================================================
-           SERVICIOS
-           ============================================================ */
-        var SERVICES = [
-            { id: 'b1', cat: 'basicas', name: 'Lectura de 1 Pregunta', price: 80, icon: '🔮', desc: 'Una pregunta puntual sobre amor, trabajo, dinero o futuro. Respuesta clara y directa.' },
-            { id: 'b2', cat: 'basicas', name: 'Lectura General', price: 150, icon: '✨', desc: 'Panorama general de tu presente: energía, bloqueos y oportunidades para los próximos meses.' },
-            { id: 'b3', cat: 'basicas', name: 'Lectura de Amor', price: 180, icon: '💖', desc: 'Vínculos, sentimientos y destino de la relación. Ideal para saber si están destinados o cómo atraer el amor.' },
-            { id: 'b4', cat: 'basicas', name: 'Lectura de Futuro', price: 180, icon: '🌙', desc: 'Eventos importantes que se aproximan en el futuro cercano y cómo prepararte para ellos.' },
-            { id: 'b5', cat: 'basicas', name: 'Lectura de Trabajo y Finanzas', price: 180, icon: '💰', desc: '¿Cambiar de trabajo? ¿Dónde están las oportunidades económicas? Claridad para decidir.' },
-            { id: 'e1', cat: 'especiales', name: 'Lectura del Año', price: 350, icon: '🌟', desc: 'Guía completa de los próximos 12 meses: ciclos, retos y oportunidades.' },
-            { id: 'e2', cat: 'especiales', name: 'Lectura de Pareja', price: 300, icon: '💞', desc: 'Lectura para dos: compatibilidad, futuro y cómo superar los obstáculos juntos.' },
-            { id: 'e3', cat: 'especiales', name: 'Lectura del Pasado', price: 200, icon: '📜', desc: 'Lecciones y patrones que necesitas comprender para avanzar sin repetir historias.' },
-            { id: 'e4', cat: 'especiales', name: 'Lectura Express', price: 120, icon: '⚡', desc: 'Consulta breve de una situación urgente. Respuesta rápida y concisa.' },
-            { id: 'e5', cat: 'especiales', name: 'Lectura de Cumpleaños', price: 180, icon: '🎂', desc: 'Lectura especial de cumpleaños: tu año personal y las energías que te acompañan.', birthday: true },
-            { id: 'e6', cat: 'especiales', name: 'Carta Arcano del Año', price: 120, icon: '🃏', desc: 'Tu arcano regente del año y su mensaje para tu camino.' }
-        ];
-
-        var serviceById = {};
-        SERVICES.forEach(function (s) { serviceById[s.id] = s; });
-
-        var cart = new Map(); // id -> cantidad
-
-        function getCartItems() {
-            var items = [];
-            cart.forEach(function (qty, id) {
-                var service = serviceById[id];
-                if (service && qty > 0) items.push({ service: service, qty: qty });
-            });
-            return items;
-        }
-
-        function cartCount() {
-            var total = 0;
-            cart.forEach(function (qty) { total += qty; });
-            return total;
-        }
-
-        /* ============================================================
-           FECHAS Y PROMOCIONES
-           ============================================================ */
-        function isCartaSeason() {
-            var n = new Date(); var m = n.getMonth() + 1, d = n.getDate();
-            return (m === 12 && d >= 28) || (m === 1 && d <= 4);
-        }
-        function isBuenFin() {
-            var n = new Date();
-            return n.getMonth() === 10 && n.getDate() >= 12 && n.getDate() <= 20;
-        }
-        function isAnioNuevo() {
-            var n = new Date();
-            return n.getMonth() === 0 && n.getDate() >= 1 && n.getDate() <= 7;
-        }
-        function isMiCumple() {
-            var n = new Date();
-            return n.getMonth() === 9 && n.getDate() === 13;
-        }
-        function isReferido() {
-            return localStorage.getItem('afrodyta_ref') === '1';
-        }
-        function isSixthSession() {
-            var s = parseInt(localStorage.getItem('afrodyta_sessions') || '0', 10);
-            return s % 6 === 5;
-        }
-
-        function isBirthdayValid() {
-            var input = $('#birthday');
-            if (!input || !input.value) return false;
-            var b = new Date(input.value + 'T00:00:00');
-            if (isNaN(b.getTime())) return false;
-            var today = new Date();
-            today.setHours(0, 0, 0, 0);
-            var best = Infinity;
-            for (var y = today.getFullYear() - 1; y <= today.getFullYear() + 1; y++) {
-                var cand = new Date(y, b.getMonth(), b.getDate());
-                var diff = Math.abs(cand.getTime() - today.getTime()) / 86400000;
-                if (diff < best) best = diff;
-            }
-            return best <= 3;
-        }
-
-        /* ============================================================
-           CÁLCULO DE DESCUENTOS
-           ============================================================ */
-        function computeDiscounts() {
-            var items = getCartItems();
-            var subtotal = 0, unitCount = 0, unitPrices = [];
-            items.forEach(function (i) {
-                subtotal += i.service.price * i.qty;
-                unitCount += i.qty;
-                for (var k = 0; k < i.qty; k++) unitPrices.push(i.service.price);
-            });
-            if (!items.length) return { subtotal: 0, discounts: [], total: 0 };
-
-            var cheapest = Math.min.apply(null, unitPrices);
-            var discounts = [];
-
-            if (unitCount >= 3 && subtotal >= 250) {
-                discounts.push({ desc: 'Promo 3x2 · lectura gratis', amount: Math.min(cheapest, 180) });
-            }
-            if (subtotal > 500) {
-                discounts.push({ desc: 'Compra mayor a $500 · lectura gratis', amount: Math.min(cheapest, 180) });
-            }
-            if (birthdayActive && isBirthdayValid()) {
-                var bItems = items.filter(function (i) { return i.service.birthday; });
-                if (bItems.length) discounts.push({ desc: 'Lectura de cumpleaños gratis', amount: bItems[0].service.price });
-            }
-            if (isCartaSeason()) {
-                var hasYear = items.some(function (i) { return i.service.id === 'e1'; });
-                var arcano = items.find(function (i) { return i.service.id === 'e6'; });
-                if (hasYear && arcano) discounts.push({ desc: 'Carta Arcano del Año gratis', amount: arcano.service.price });
-            }
-            if (isSixthSession()) {
-                discounts.push({ desc: 'Sesión número 6 · lectura gratis', amount: Math.min(cheapest, 180) });
-            }
-
-            var pct = 0;
-            if (isBuenFin()) pct += 20;
-            if (isAnioNuevo()) pct += 10;
-            if (isMiCumple()) pct += 5;
-            if (isReferido() && subtotal >= 150) pct += 15;
-            if (pct > 0) discounts.push({ desc: 'Descuento ' + pct + '%', amount: Math.round(subtotal * pct / 100) });
-
-            var totalDiscount = Math.min(subtotal, discounts.reduce(function (s, d) { return s + d.amount; }, 0));
-            return { subtotal: subtotal, discounts: discounts, total: subtotal - totalDiscount };
-        }
-
-        /* ============================================================
-           RENDER DE SERVICIOS
-           ============================================================ */
-        function serviceCardHTML(s) {
-            return '<div class="service-card reveal" data-service-id="' + s.id + '">' +
-                '<span class="service-quantity-indicator" data-indicator="' + s.id + '" style="display:none;">0</span>' +
-                '<h3>' + s.icon + ' ' + s.name + '</h3>' +
-                '<div class="service-price" data-price="' + s.id + '">' + fmt(s.price) + '</div>' +
-                '<p class="service-description">' + s.desc + '</p>' +
-                '<div class="service-actions">' +
-                    '<div class="quantity-controls" data-qty-controls="' + s.id + '" style="display:none;">' +
-                        '<button type="button" class="quantity-btn" data-qty-minus="' + s.id + '" aria-label="Quitar uno">−</button>' +
-                        '<span class="quantity-display" data-qty-display="' + s.id + '">0</span>' +
-                        '<button type="button" class="quantity-btn" data-qty-plus="' + s.id + '" aria-label="Agregar uno">+</button>' +
-                    '</div>' +
-                    '<button type="button" class="add-to-cart-btn" data-add="' + s.id + '">Agregar</button>' +
-                '</div>' +
-            '</div>';
-        }
-
-        function renderServices() {
-            $$('.services-category').forEach(function (cat) {
-                var grid = cat.querySelector('.services-grid');
-                if (!grid) return;
-                var list = SERVICES.filter(function (s) { return s.cat === cat.id; });
-                grid.innerHTML = list.map(serviceCardHTML).join('');
-            });
-        }
-
-        function updateServiceUI(id) {
-            var qty = cart.get(id) || 0;
-            var indicator = document.querySelector('[data-indicator="' + id + '"]');
-            var controls = document.querySelector('[data-qty-controls="' + id + '"]');
-            var addBtn = document.querySelector('[data-add="' + id + '"]');
-            var display = document.querySelector('[data-qty-display="' + id + '"]');
-            if (!indicator || !controls) return;
-            indicator.style.display = qty > 0 ? 'flex' : 'none';
-            indicator.textContent = String(qty);
-            controls.classList.toggle('active', qty > 0);
-            controls.style.display = qty > 0 ? 'flex' : 'none';
-            if (addBtn) addBtn.style.display = qty > 0 ? 'none' : '';
-            if (display) display.textContent = String(qty);
-        }
-
-        function updatePrices() {
-            $$('[data-price]').forEach(function (el) {
-                var s = serviceById[el.getAttribute('data-price')];
-                if (s) el.textContent = fmt(s.price);
-            });
-        }
-
-        /* ============================================================
-           CARRITO
-           ============================================================ */
-        function addToCart(id) {
-            var s = serviceById[id];
-            if (!s) return;
-            cart.set(id, (cart.get(id) || 0) + 1);
-            updateAll();
-            var badge = $('#cartBadge');
-            if (badge) {
-                badge.classList.remove('bump');
-                void badge.offsetWidth;
-                badge.classList.add('bump');
-            }
-            showToast('success', 'Servicio agregado', s.name + ' se añadió a tu carrito.');
-        }
-
-        function changeQty(id, delta) {
-            var cur = cart.get(id) || 0;
-            var next = cur + delta;
-            if (next <= 0) cart.delete(id); else cart.set(id, next);
-            updateAll();
-        }
-
-        function removeFromCart(id) {
-            if (!cart.has(id)) return;
-            cart.delete(id);
-            updateAll();
-            var s = serviceById[id];
-            if (s) showToast('info', 'Servicio eliminado', s.name + ' se quitó de tu carrito.');
-        }
-
-        function renderCartList() {
-            var list = $('#servicesList');
-            var empty = $('#emptyCart');
-            if (!list || !empty) return;
-            var items = getCartItems();
-            if (!items.length) {
-                empty.style.display = '';
-                list.innerHTML = '';
-                return;
-            }
-            empty.style.display = 'none';
-            list.innerHTML = items.map(function (item) {
-                var s = item.service;
-                return '<div class="selected-service-item">' +
-                    '<div class="service-item-info">' +
-                        '<div class="service-item-name">' + s.icon + ' ' + s.name + '</div>' +
-                        '<div class="service-item-price">' + fmt(s.price) + ' c/u · Cantidad: ' + item.qty + ' · Total: ' + fmt(s.price * item.qty) + '</div>' +
-                    '</div>' +
-                    '<div class="service-item-actions">' +
-                        '<button type="button" class="remove-service-btn" data-remove="' + s.id + '" aria-label="Quitar ' + s.name + '">×</button>' +
-                    '</div>' +
-                '</div>';
-            }).join('');
-        }
-
-        function updateSummary() {
-            var summary = $('#summarySection');
-            var payment = $('#paymentOptions');
-            var items = getCartItems();
-            var hasItems = items.length > 0;
-            if (summary) summary.style.display = hasItems ? '' : 'none';
-            if (payment) payment.style.display = hasItems ? '' : 'none';
-            if (!hasItems) {
-                currentTotalMXN = 0;
-                var ta = $('#totalAmount'); if (ta) ta.textContent = fmt(0);
-                var ptd = $('#paymentTotalDisplay'); if (ptd) ptd.textContent = fmt(0);
-                var dl = $('#discountsList'); if (dl) dl.innerHTML = '';
-                var dt = $('#discountsTitle'); if (dt) dt.style.display = 'none';
-                var ftr = $('#finalTotalRow'); if (ftr) ftr.style.display = 'none';
-                return;
-            }
-            var r = computeDiscounts();
-            currentTotalMXN = r.total;
-
-            var totalAmount = $('#totalAmount');
-            if (totalAmount) totalAmount.textContent = fmt(r.subtotal);
-
-            var discountsTitle = $('#discountsTitle');
-            var discountsList = $('#discountsList');
-            var finalTotalRow = $('#finalTotalRow');
-            var finalTotalAmount = $('#finalTotalAmount');
-
-            if (r.discounts.length) {
-                if (discountsTitle) discountsTitle.style.display = '';
-                if (discountsList) {
-                    discountsList.innerHTML = r.discounts.map(function (d) {
-                        return '<div class="discount-item"><span class="discount-description">' + d.desc + '</span><span class="discount-amount">− ' + fmt(d.amount) + '</span></div>';
-                    }).join('');
+        const servicesData = {
+            "basicas": [
+                {
+                    "id": "2p",
+                    "name": "Dos preguntas",
+                    "price": 65,
+                    "description": "Respuestas detalladas a dos preguntas importantes para ti."
+                },
+                {
+                    "id": "general_3p",
+                    "name": "Lectura general + 3 preguntas",
+                    "price": 180,
+                    "description": "Lectura general más respuestas específicas a 3 preguntas de tu interés."
+                },
+                {
+                    "id": "mes",
+                    "name": "Lectura del mes",
+                    "price": 230,
+                    "description": "Visión completa de las energías del mes entrante."
+                },
+                {
+                    "id": "anio",
+                    "name": "Lectura del año",
+                    "price": 480,
+                    "description": "Pronóstico anual completo con tendencias y oportunidades."
+                },
+                {
+                    "id": "dia",
+                    "name": "Lectura del día",
+                    "price": 120,
+                    "description": "Guía energética para tomar las mejores decisiones hoy."
+                },
+                {
+                    "id": "semanal",
+                    "name": "Lectura semanal",
+                    "price": 190,
+                    "description": "Pronóstico energético para los próximos 7 días."
+                },
+                {
+                    "id": "amorosa",
+                    "name": "Lectura general amorosa",
+                    "price": 185,
+                    "description": "Enfoque especial en relaciones sentimentales y conexiones."
+                },
+                {
+                    "id": "general",
+                    "name": "Lectura general",
+                    "price": 130,
+                    "description": "Una visión completa de tu situación actual y energías que te rodean."
+                },
+                {
+                    "id": "1p",
+                    "name": "Una pregunta",
+                    "price": 50,
+                    "description": "Respuesta clara y directa a una pregunta concreta que tengas."
+                },
+                {
+                    "id": "3p",
+                    "name": "Tres preguntas",
+                    "price": 90,
+                    "description": "Análisis completo de tres áreas específicas de tu interés."
+                },
+                {
+                    "id": "herradura",
+                    "name": "Lectura de la radura",
+                    "price": 160,
+                    "description": "Lectura que ayuda a la solución de un problema complicado."
+                },
+                {
+                    "id": "trabajo",
+                    "name": "Lectura del trabajo",
+                    "price": 210,
+                    "description": "Lectura general extensa en el área laboral."
+                },
+                {
+                    "id": "estudiantes",
+                    "name": "Lectura para estudiantes",
+                    "price": 120,
+                    "description": "Explora tus retos académicos y cómo avanzar en tus estudios."
+                },
+                {
+                    "id": "economica",
+                    "name": "Lectura económica",
+                    "price": 80,
+                    "description": "Menos de 5 cartas: pasado, presente y futuro."
+                },
+                {
+                    "id": "personalizada",
+                    "name": "Lectura personalizada o extensa",
+                    "price": 300,
+                    "description": "Lectura personalizada en base a tu situación."
                 }
-                if (finalTotalRow) finalTotalRow.style.display = '';
-                if (finalTotalAmount) finalTotalAmount.textContent = fmt(r.total);
-            } else {
-                if (discountsTitle) discountsTitle.style.display = 'none';
-                if (discountsList) discountsList.innerHTML = '';
-                if (finalTotalRow) finalTotalRow.style.display = 'none';
-            }
+            ],
+            "especiales": [
+                {
+                    "id": "escudo",
+                    "name": "Escudo de compras",
+                    "price": 100,
+                    "description": "Protección energética para tus compras e inversiones."
+                },
+                {
+                    "id": "esposos",
+                    "name": "Cómo seremos como esposos",
+                    "price": 380,
+                    "description": "Visión del potencial de vida en pareja a largo plazo."
+                },
+                {
+                    "id": "hack_pareja",
+                    "name": "Hack pareja",
+                    "price": 280,
+                    "description": "Estrategias energéticas para mejorar tu relación de pareja."
+                },
+                {
+                    "id": "sexo",
+                    "name": "Sexo",
+                    "price": 269,
+                    "description": "Análisis de compatibilidad sexual y conexión íntima."
+                },
+                {
+                    "id": "que_siente",
+                    "name": "¿Qué siente por mí?",
+                    "price": 240,
+                    "description": "Descubre los sentimientos de esa persona especial."
+                },
+                {
+                    "id": "corazon",
+                    "name": "Lectura de corazón",
+                    "price": 200,
+                    "description": "Análisis profundo de tus emociones y bloqueos sentimentales."
+                },
+                {
+                    "id": "lo_que_ve",
+                    "name": "Lo que ve y piensa de mí",
+                    "price": 340,
+                    "description": "Insight sobre la percepción que otros tienen de ti."
+                },
+                {
+                    "id": "casi_algo",
+                    "name": "Casi algo",
+                    "price": 155,
+                    "description": "Análisis de \"casi relaciones\" o conexiones ambiguas."
+                },
+                {
+                    "id": "hora_espejo",
+                    "name": "Hora del espejo",
+                    "price": 111,
+                    "description": "Interpretación de mensajes divinos a través de horas espejo."
+                },
+                {
+                    "id": "compatibilidad",
+                    "name": "Compatibilidad",
+                    "price": 220,
+                    "description": "Análisis detallado de compatibilidad energética y emocional."
+                },
+                {
+                    "id": "evolucion",
+                    "name": "Progreso como pareja",
+                    "price": 340,
+                    "description": "Proyección del crecimiento y desarrollo de la relación."
+                },
+                {
+                    "id": "tinder",
+                    "name": "Tinder",
+                    "price": 430,
+                    "description": "Guía para citas en línea y conexiones auténticas."
+                },
+                {
+                    "id": "pareja",
+                    "name": "Lectura de pareja",
+                    "price": 250,
+                    "description": "Análisis completo de la dinámica de pareja y compatibilidad."
+                },
+                {
+                    "id": "ex",
+                    "name": "Lectura del ex",
+                    "price": 290,
+                    "description": "Análisis de relaciones pasadas y cierres kármicos."
+                },
+                {
+                    "id": "cupido",
+                    "name": "Consejo de Cupido",
+                    "price": 400,
+                    "description": "Orientación divina para el amor y las relaciones."
+                },
+                {
+                    "id": "crush",
+                    "name": "Crush",
+                    "price": 270,
+                    "description": "Insight sobre esa persona especial."
+                },
+                {
+                    "id": "mercurio",
+                    "name": "Mercurio retrógrado",
+                    "price": 190,
+                    "description": "Guía para navegar períodos de Mercurio retrógrado."
+                },
+                {
+                    "id": "amantes",
+                    "name": "Amantes",
+                    "price": 300,
+                    "description": "Insight sobre relaciones pasionales y conexiones intensas."
+                },
+                {
+                    "id": "proyecto",
+                    "name": "Lectura del proyecto",
+                    "price": 260,
+                    "description": "Explora las oportunidades, los obstáculos y los próximos pasos de tu proyecto."
+                }
+            ]
+        };
 
-            var paymentTotalDisplay = $('#paymentTotalDisplay');
-            if (paymentTotalDisplay) paymentTotalDisplay.textContent = fmt(r.total);
+        let comments = [];
+        function loadComments() {
+            const commentsList = document.getElementById('commentsList');
+            commentsList.innerHTML = '<div class="loading-comments">📡 Cargando comentarios...</div>';
+            loadCommentsFromLocalStorage();
+            loadCommentsFromGoogleSheets();
+        }
+        function loadCommentsFromGoogleSheets() {
+            const script = document.createElement("script");
+            script.src = SHEET_SCRIPT_URL + "?action=getComments&callback=handleComments&timestamp=" + Date.now();
+            document.body.appendChild(script);
+        }
+        function handleComments(data) {
+            if (data && data.success && data.comments) {
+                comments = data.comments;
+                displayComments();
+                localStorage.setItem('afrodyta_comments', JSON.stringify(comments));
+            }
+        }
+        function loadCommentsFromLocalStorage() {
+            try {
+                const localComments = JSON.parse(localStorage.getItem('afrodyta_comments')) || [];
+                if (localComments.length > 0) { comments = localComments; displayComments(); }
+            } catch (error) { console.error(error); }
+        }
+        function saveComment(comment) {
+            return new Promise((resolve) => {
+                const localSuccess = saveCommentToLocalStorage(comment);
+                if (!localSuccess) { resolve(false); return; }
+                const script = document.createElement("script");
+                script.src = SHEET_SCRIPT_URL + "?action=addComment"
+                    + "&author=" + encodeURIComponent(comment.author)
+                    + "&text=" + encodeURIComponent(comment.text)
+                    + "&phone=" + encodeURIComponent(comment.phone)
+                    + "&isAnonymous=" + encodeURIComponent(comment.isAnonymous)
+                    + "&location=" + encodeURIComponent(comment.location)
+                    + "&date=" + encodeURIComponent(comment.date)
+                    + "&timestamp=" + encodeURIComponent(comment.timestamp)
+                    + "&callback=handleAddComment";
+                document.body.appendChild(script);
+                resolve(true);
+            });
+        }
+        function handleAddComment(data) { if (data && data.success) { loadCommentsFromGoogleSheets(); } }
+        function saveCommentToLocalStorage(comment) {
+            try {
+                comments.unshift(comment);
+                localStorage.setItem('afrodyta_comments', JSON.stringify(comments));
+                displayComments();
+                return true;
+            } catch (error) { return false; }
+        }
+        function displayComments() {
+            const commentsList = document.getElementById('commentsList');
+            if (comments.length === 0) {
+                commentsList.innerHTML = '<div class="empty-comments">🌟 Sé el primero en dejar un comentario</div>';
+                return;
+            }
+            commentsList.innerHTML = comments.map(comment => `
+                <div class="comment-card">
+                    <div class="comment-header">
+                        <div>
+                            <span class="comment-author">${comment.author}</span>
+                            ${comment.isAnonymous ? '<span class="anonymous-badge">Anónimo</span>' : ''}
+                            ${comment.location && comment.location !== 'Ubicación no disponible' ?
+                                `<span class="location-badge">📍 ${comment.location}</span>` : ''}
+                        </div>
+                        <div class="comment-date">${comment.date}</div>
+                    </div>
+                    <div class="comment-text">${comment.text}</div>
+                </div>
+            `).join('');
+        }
+        document.addEventListener("DOMContentLoaded", loadComments);
+
+        function hasClaimedBirthdayReading() {
+            const claimed = localStorage.getItem('afrodyta_birthday_claimed');
+            if (!claimed) return false;
+            const claimDate = new Date(claimed);
+            const oneYearAgo = new Date();
+            oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+            return claimDate > oneYearAgo;
+        }
+        function markBirthdayAsClaimed() {
+            localStorage.setItem('afrodyta_birthday_claimed', new Date().toISOString());
+            updateBirthdayButtonState();
+        }
+        function updateBirthdayButtonState() {
+            const birthdayBtn = document.getElementById('birthdayPromoBtn');
+            const hasClaimed = hasClaimedBirthdayReading();
+            if (hasClaimed) {
+                birthdayBtn.disabled = true;
+                birthdayBtn.textContent = '🎂 YA RECLAMASTE TU LECTURA DE CUMPLEAÑOS';
+            } else {
+                birthdayBtn.disabled = false;
+                birthdayBtn.textContent = '🎂 ¡ES MI CUMPLEAÑOS! - LECTURA GRATIS';
+            }
+        }
+        function hasBirthdayInCart() { return selectedServices.some(s => s.id === 'cumpleanos'); }
+        function isValidBirthdayForPromotion(birthday) {
+            if (!birthday) return false;
+            const today = new Date();
+            const birthDate = new Date(birthday);
+            birthDate.setFullYear(today.getFullYear());
+            const diffTime = Math.abs(today - birthDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays <= 3;
         }
 
-        function renderDrawer() {
-            var body = $('#cartDrawerBody');
-            if (!body) return;
-            var items = getCartItems();
-            var countEl = $('#drawerCount');
-            if (countEl) countEl.textContent = '(' + cartCount() + ')';
+        const catalog = new Map(Object.values(servicesData).flat().map(service => [service.id, service]));
+        let selectedServices = (JSON.parse(localStorage.getItem('afrodyta_cart')) || []).flatMap(item => {
+            if (item.id === 'cumpleanos') return [{ ...item, price: 0, quantity: 1 }];
+            const service = catalog.get(item.id);
+            return service && Number.isInteger(item.quantity) && item.quantity > 0
+                ? [{ ...service, quantity: item.quantity }] : [];
+        });
+        saveCart();
 
-            if (!items.length) {
-                body.innerHTML = '<div class="cart-drawer-empty">Tu carrito está vacío ✨</div>';
-            } else {
-                body.innerHTML = items.map(function (item) {
-                    var s = item.service;
-                    return '<div class="cart-drawer-item">' +
-                        '<div class="cart-item-thumb">' + s.icon + '</div>' +
-                        '<div class="cart-drawer-item-info">' +
-                            '<div class="cart-drawer-item-name">' + s.name + '</div>' +
-                            '<div class="cart-drawer-item-price">' + fmt(s.price) + ' c/u</div>' +
-                            '<div class="cart-drawer-item-qty">' +
-                                '<button type="button" class="cart-drawer-qty-btn" data-drawer-minus="' + s.id + '" aria-label="Quitar uno">−</button>' +
-                                '<span class="cart-drawer-qty-display">' + item.qty + '</span>' +
-                                '<button type="button" class="cart-drawer-qty-btn" data-drawer-plus="' + s.id + '" aria-label="Agregar uno">+</button>' +
-                            '</div>' +
-                        '</div>' +
-                        '<div class="cart-item-action">' +
-                            '<div class="cart-item-price-total">' + fmt(s.price * item.qty) + '</div>' +
-                            '<button type="button" class="cart-drawer-remove" data-remove="' + s.id + '" aria-label="Eliminar ' + s.name + '">' +
-                                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>' +
-                            '</button>' +
-                        '</div>' +
-                    '</div>';
-                }).join('');
+        function addToCart(service) {
+            if (service.id === 'cumpleanos') {
+                if (hasClaimedBirthdayReading()) { showNotification('❌ Ya reclamaste tu lectura de cumpleaños este año'); return; }
+                if (hasBirthdayInCart()) { showNotification('⚠️ Ya tienes una lectura de cumpleaños en el carrito'); return; }
+                markBirthdayAsClaimed();
             }
+            const existingService = selectedServices.find(item => item.id === service.id);
+            const newQty = existingService ? existingService.quantity + 1 : 1;
+            if (existingService) { existingService.quantity += 1; }
+            else { selectedServices.push({ ...service, quantity: 1 }); }
+            saveCart(); updateCartDisplay(); updateServicesDisplay();
+            showNotification(`✅ ${service.name} agregado al carrito (${newQty})`, 'success', 'Agregado');
+        }
+        function removeFromCart(serviceId) {
+            selectedServices = selectedServices.filter(item => item.id !== serviceId);
+            saveCart(); updateCartDisplay(); updateServicesDisplay();
+            showNotification('Servicio eliminado del carrito', 'info', 'Eliminado');
+        }
+        function updateQuantity(serviceId, change) {
+            const service = selectedServices.find(item => item.id === serviceId);
+            if (service) {
+                if (service.id === 'cumpleanos' && service.quantity + change > 1) {
+                    showNotification('❌ Solo puedes tener una lectura de cumpleaños', 'warning', 'Atención');
+                    return;
+                }
+                service.quantity += change;
+                if (service.quantity <= 0) { removeFromCart(serviceId); }
+                else {
+                    saveCart(); updateCartDisplay(); updateServicesDisplay();
+                    const nq = service.quantity;
+                    showNotification(`${service.name} ahora tiene ${nq} en el carrito`, 'info', 'Cantidad actualizada');
+                }
+            }
+        }
+        function saveCart() { localStorage.setItem('afrodyta_cart', JSON.stringify(selectedServices)); }
 
-            var totals = computeDiscounts();
-            var drawerTotal = $('#drawerTotal');
-            var checkoutTotal = $('#checkoutTotal');
-            if (drawerTotal) drawerTotal.textContent = fmt(totals.total);
-            if (checkoutTotal) checkoutTotal.textContent = fmt(totals.total);
-            var checkoutBtn = $('#cartCheckout');
-            if (checkoutBtn) checkoutBtn.disabled = items.length === 0;
+        function applyPromotions(total) {
+            let finalTotal = total; let discounts = [];
+            const expensiveServices = selectedServices.filter(s => s.price >= 250).sort((a, b) => b.price - a.price);
+            if (expensiveServices.length >= 3) {
+                const freeService = expensiveServices[0];
+                let discount = Math.min(freeService.price * freeService.quantity, 180);
+                discount = Math.round(discount / 5) * 5;
+                finalTotal -= discount;
+                discounts.push({ description: `🎁 Promoción 3x2: ${freeService.name} gratis`, amount: discount });
+            }
+            if (total > 500 && discounts.length === 0) {
+                let freeReading = Math.min(180, total * 0.2);
+                freeReading = Math.round(freeReading / 5) * 5;
+                finalTotal -= freeReading;
+                discounts.push({ description: `🎁 Lectura gratis en compras mayores a ${pesos(500)}`, amount: freeReading });
+            }
+            displayDiscounts(discounts, finalTotal, total);
+            currentFinalTotal = finalTotal;
+            updatePaymentSection();
+            return finalTotal;
         }
 
+        function displayDiscounts(discounts, finalTotal, subtotal) {
+            const title = document.getElementById('discountsTitle');
+            const list = document.getElementById('discountsList');
+            const finalRow = document.getElementById('finalTotalRow');
+            const finalAmount = document.getElementById('finalTotalAmount');
+            const subtotalAmount = document.getElementById('totalAmount');
+
+            const bundleSaving = listedTotal() - chargeMXN(subtotal);
+            if (subtotalAmount) subtotalAmount.textContent = displayPrice(listedTotal());
+            discounts = discounts.map(d => ({...d, amount: chargeMXN(subtotal) - chargeMXN(finalTotal)}));
+            if (bundleSaving > 0) discounts.unshift({description:'Ahorro por pedido conjunto', amount:bundleSaving});
+
+            if (discounts.length > 0) {
+                if (title) title.style.display = 'block';
+                if (finalRow) finalRow.style.display = 'block';
+                if (list) list.innerHTML = discounts.map(d => `
+                    <div class="discount-item">
+                        <span class="discount-description">${d.description}</span>
+                        <span class="discount-amount">-${displayPrice(d.amount)}</span>
+                    </div>
+                `).join('');
+                if (finalAmount) finalAmount.textContent = formatMoney(finalTotal);
+            } else {
+                if (title) title.style.display = 'none';
+                if (finalRow) finalRow.style.display = 'none';
+                if (list) list.innerHTML = '';
+            }
+        }
+
+        function updatePayPalLink() {
+            const paypalBtn = document.getElementById('paypalBtn');
+            if (!paypalBtn) return;
+            if (currentFinalTotal > 0) {
+                paypalBtn.href = buildPayPalLink(currentFinalTotal);
+            } else {
+                paypalBtn.href = `https://www.paypal.me/${PAYPAL_ME_USERNAME}`;
+            }
+        }
+
+        function updatePaymentSection() {
+            const paymentOptions = document.getElementById('paymentOptions');
+            const paymentTotalDisplay = document.getElementById('paymentTotalDisplay');
+            if (!paymentOptions || !paymentTotalDisplay) return;
+            if (selectedServices.length === 0 || currentFinalTotal <= 0) {
+                paymentOptions.style.display = 'none';
+                return;
+            }
+            paymentOptions.style.display = 'block';
+            paymentTotalDisplay.textContent = pesos(chargeMXN(currentFinalTotal)) +
+                (currentCurrency === 'USD' ? ' (' + formatMoney(currentFinalTotal) + ')' : '');
+            updatePayPalLink();
+        }
+
+        let lastCartCount = 0;
+        
+        // ✅ FUNCIÓN MODIFICADA: Solo muestra el botón si estamos en la pestaña de "servicios"
         function updateFloatingCart() {
-            var count = cartCount();
-            var btn = $('#floatingCartBtn');
-            var badge = $('#cartBadge');
-            if (badge) badge.textContent = String(count);
-            if (btn) btn.classList.toggle('visible', count > 0);
-            if (count === 0) {
-                var d = $('#cartDrawer');
-                if (d && d.classList.contains('open')) closeCart();
+            const btn = document.getElementById('floatingCartBtn');
+            const badge = document.getElementById('cartBadge');
+            if (!btn || !badge) return;
+
+            const activeTab = document.querySelector('.tab-content.active');
+            const isServicesTab = activeTab && activeTab.id === 'servicios';
+            const totalItems = selectedServices.reduce((sum, s) => sum + s.quantity, 0);
+
+            if (totalItems > 0 && isServicesTab) {
+                btn.classList.add('visible');
+                badge.textContent = totalItems > 99 ? '99+' : totalItems;
+                if (totalItems > lastCartCount) {
+                    badge.classList.remove('bump');
+                    void badge.offsetWidth;
+                    badge.classList.add('bump');
+                }
+            } else {
+                btn.classList.remove('visible');
             }
+            lastCartCount = totalItems;
+
+            renderCartDrawer();
         }
 
-        function updateAll() {
-            SERVICES.forEach(function (s) { updateServiceUI(s.id); });
-            updatePrices();
-            renderCartList();
-            updateSummary();
-            renderDrawer();
-            updateFloatingCart();
+        function getServiceEmoji(id) {
+            const emojiMap = {
+                'general': '🔮', 'general_3p': '🌙', '1p': '✨', '2p': '✨', '3p': '✨',
+                'semanal': '📅', 'mes': '🗓️', 'dia': '☀️', 'anio': '🎆',
+                'amorosa': '💖', 'herradura': '🍀', 'trabajo': '💼',
+                'economica': '💰', 'personalizada': '🌟',
+                'escudo': '🛡️', 'hora_espejo': '⏰', 'mercurio': '☿️',
+                'casi_algo': '💭', 'pareja': '💑', 'crush': '💘',
+                'ex': '💔', 'esposos': '💍', 'corazon': '❤️',
+                'amantes': '🔥', 'compatibilidad': '🧩', 'que_siente': '💌',
+                'hack_pareja': '🧿', 'tinder': '📱', 'cupido': '🏹',
+                'sexo': '🍑', 'lo_que_ve': '👁️', 'evolucion': '🌱',
+                'cumpleanos': '🎂'
+            };
+            return emojiMap[id] || '✨';
         }
 
-        /* ============================================================
-           MODAL DEL CARRITO
-           ============================================================ */
-        function openCart() {
-            var drawer = $('#cartDrawer');
-            var overlay = $('#cartOverlay');
+        function renderCartDrawer() {
+            const body = document.getElementById('cartDrawerBody');
+            const totalEl = document.getElementById('cartDrawerTotal');
+            const checkoutBtn = document.getElementById('cartDrawerCheckout');
+            const countEl = document.getElementById('cartItemCount');
+            if (!body || !totalEl || !checkoutBtn || !countEl) return;
+
+            const totalItems = selectedServices.reduce((sum, s) => sum + s.quantity, 0);
+            countEl.textContent = totalItems;
+
+            if (selectedServices.length === 0) {
+                body.innerHTML = '<div class="cart-drawer-empty">Tu carrito está vacío 🛒</div>';
+                totalEl.textContent = formatMoney(0);
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            body.innerHTML = selectedServices.map(service => {
+                const itemTotal = service.price * service.quantity;
+                const emoji = getServiceEmoji(service.id);
+                return `
+                <div class="cart-drawer-item">
+                    <div class="cart-item-thumb">${emoji}</div>
+                    <div class="cart-drawer-item-info">
+                        <div class="cart-drawer-item-name">${service.name}</div>
+                        <div class="cart-drawer-item-price">${formatMoney(service.price)} c/u</div>
+                        <div class="cart-drawer-item-qty">
+                            <button class="cart-drawer-qty-btn" type="button" onclick="updateQuantity('${service.id}', -1)">-</button>
+                            <span class="cart-drawer-qty-display">${service.quantity}</span>
+                            <button class="cart-drawer-qty-btn" type="button" onclick="updateQuantity('${service.id}', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="cart-item-action">
+                        <div class="cart-item-price-total">${displayPrice(linePrice(service))}</div>
+                        <button class="cart-drawer-remove" type="button" onclick="removeFromCart('${service.id}')" aria-label="Eliminar">
+                            ${TRASH_ICON}
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            const total = currentFinalTotal > 0 ? currentFinalTotal : selectedServices.reduce((sum, s) => sum + (s.price * s.quantity), 0);
+            totalEl.textContent = formatMoney(total);
+        }
+
+        function openCartDrawer() {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartDrawerOverlay');
             if (!drawer || !overlay) return;
             drawer.classList.add('open');
             overlay.classList.add('open');
+            drawer.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
         }
-        function closeCart() {
-            var drawer = $('#cartDrawer');
-            var overlay = $('#cartOverlay');
+        function closeCartDrawer() {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartDrawerOverlay');
             if (!drawer || !overlay) return;
             drawer.classList.remove('open');
             overlay.classList.remove('open');
+            drawer.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
         }
 
-        /* ============================================================
-           TOASTS
-           ============================================================ */
-        var TOAST_ICONS = {
-            success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
-            warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-            info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
-            error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
-        };
+        function updateCartDisplay() {
+            const servicesList = document.getElementById('servicesList');
+            const emptyCart = document.getElementById('emptyCart');
+            const summarySection = document.getElementById('summarySection');
+            const paymentOptions = document.getElementById('paymentOptions');
 
-        function showToast(type, title, desc) {
-            var container = $('#toastContainer');
-            if (!container) return;
-            if (container.children.length >= 4) {
-                container.removeChild(container.children[0]);
-            }
-            var el = document.createElement('div');
-            el.className = 'toast toast-' + (TOAST_ICONS[type] ? type : 'info');
-            el.setAttribute('role', 'status');
-            el.innerHTML =
-                '<div class="toast-icon">' + (TOAST_ICONS[type] || TOAST_ICONS.info) + '</div>' +
-                '<div class="toast-content">' +
-                    '<div class="toast-title"></div>' +
-                    '<div class="toast-desc"></div>' +
-                '</div>' +
-                '<button class="toast-close" aria-label="Cerrar notificación">' +
-                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
-                '</button>';
-            el.querySelector('.toast-title').textContent = title;
-            el.querySelector('.toast-desc').textContent = desc || '';
-            var closed = false;
-            function close() {
-                if (closed) return;
-                closed = true;
-                el.classList.add('toast-out');
-                el.addEventListener('animationend', function () { el.remove(); }, { once: true });
-                setTimeout(function () { el.remove(); }, 500);
-            }
-            el.querySelector('.toast-close').addEventListener('click', close);
-            container.appendChild(el);
-            setTimeout(close, 4500);
-        }
-
-        /* ============================================================
-           PORTAPAPELES
-           ============================================================ */
-        function copyText(text, btnEl) {
-            return new Promise(function (resolve) {
-                var ok = false;
-                function done(success) {
-                    if (success && btnEl) {
-                        btnEl.classList.add('copied');
-                        var original = btnEl.innerHTML;
-                        btnEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-                        setTimeout(function () {
-                            btnEl.classList.remove('copied');
-                            btnEl.innerHTML = original;
-                        }, 1600);
-                    }
-                    resolve(success);
-                }
-                try {
-                    if (navigator.clipboard && window.isSecureContext) {
-                        navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); });
-                    } else {
-                        var ta = document.createElement('textarea');
-                        ta.value = text;
-                        ta.setAttribute('readonly', '');
-                        ta.style.position = 'fixed';
-                        ta.style.top = '-1000px';
-                        ta.style.opacity = '0';
-                        document.body.appendChild(ta);
-                        ta.select();
-                        ok = document.execCommand('copy');
-                        ta.remove();
-                        done(ok);
-                    }
-                } catch (err) {
-                    done(false);
-                }
-            });
-        }
-
-        /* ============================================================
-           PAGOS
-           ============================================================ */
-        function selectPaymentMethod(btn) {
-            $$('.payment-btn, .payment-transfer-btn').forEach(function (b) {
-                b.classList.remove('selected-method');
-            });
-            if (btn) btn.classList.add('selected-method');
-        }
-
-        /* ============================================================
-           PESTAÑAS
-           ============================================================ */
-        function switchTab(tab) {
-            var target = document.getElementById(tab);
-            if (!target) return;
-
-            $$('.tab-content').forEach(function (sec) {
-                sec.classList.toggle('active', sec.id === tab);
-            });
-            $$('.tab-button').forEach(function (btn) {
-                btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
-            });
-
-            var shell = $('#navShell');
-            if (shell) shell.classList.remove('open');
-            var toggle = $('#navToggle');
-            if (toggle) toggle.setAttribute('aria-expanded', 'false');
-
-            positionIndicator();
-
-            var y = target.getBoundingClientRect().top + window.pageYOffset - 110;
-            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-
-            setTimeout(observeReveals, 80);
-        }
-
-        function positionIndicator() {
-            var indicator = $('#navIndicator');
-            var menu = $('#navMenu');
-            if (!indicator || !menu) return;
-            if (window.innerWidth <= 768) { indicator.style.display = 'none'; return; }
-            var active = menu.querySelector('.nav-link.active');
-            if (!active) return;
-            indicator.style.display = '';
-            indicator.style.left = active.offsetLeft + 'px';
-            indicator.style.width = active.offsetWidth + 'px';
-        }
-
-        /* ============================================================
-           SCROLL, REVEAL Y GLOW
-           ============================================================ */
-        function updateScrollProgress() {
-            var progress = $('#scrollProgress');
-            if (!progress) return;
-            var h = document.documentElement;
-            var max = h.scrollHeight - h.clientHeight;
-            var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
-            progress.style.width = pct + '%';
-        }
-
-        var revealObserver = null;
-        function observeReveals() {
-            if (!('IntersectionObserver' in window)) {
-                $$('.reveal, .section-title').forEach(function (el) { el.classList.add('in-view'); });
+            if (selectedServices.length === 0) {
+                emptyCart.style.display = 'block';
+                servicesList.innerHTML = '';
+                if (summarySection) summarySection.style.display = 'none';
+                if (paymentOptions) paymentOptions.style.display = 'none';
+                currentFinalTotal = 0;
+                updateFloatingCart();
                 return;
             }
+
+            emptyCart.style.display = 'none';
+            let subtotal = 0;
+            let hasBirthdayReading = false;
+            servicesList.innerHTML = selectedServices.map(service => {
+                const serviceTotal = service.price * service.quantity;
+                subtotal += serviceTotal;
+                if (service.id === 'cumpleanos') { hasBirthdayReading = true; }
+                return `
+                    <div class="selected-service-item">
+                        <div class="service-item-info">
+                            <div class="service-item-name">${service.name}</div>
+                            <div class="service-item-price">${formatMoney(service.price)} x ${service.quantity} = ${displayPrice(linePrice(service))}</div>
+                        </div>
+                        <div class="service-item-actions">
+                            <div class="quantity-controls active">
+                                <button class="quantity-btn" type="button" onclick="updateQuantity('${service.id}', -1)">-</button>
+                                <span class="quantity-display">${service.quantity}</span>
+                                <button class="quantity-btn" type="button" onclick="updateQuantity('${service.id}', 1)">+</button>
+                            </div>
+                            <button class="remove-service-btn" type="button" onclick="removeFromCart('${service.id}')">×</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (summarySection) summarySection.style.display = 'block';
+
+            applyPromotions(subtotal);
+
+            const birthdaySection = document.getElementById('birthdaySection');
+            if (hasBirthdayReading) { birthdaySection.classList.add('active'); }
+            else { birthdaySection.classList.remove('active'); }
+
+            updateFloatingCart();
+        }
+
+        function updateServicesDisplay() {
+            for (const category in servicesData) {
+                const container = document.querySelector(`#${category} .services-grid`);
+                if (container) {
+                    container.innerHTML = servicesData[category].map(service => {
+                        const quantity = getServiceQuantity(service.id);
+                        const hasQuantity = quantity > 0;
+                        const isBirthdayClaimed = service.id === 'cumpleanos' && hasClaimedBirthdayReading() && !hasQuantity;
+                        return `
+                            <div class="service-card" style="position: relative;">
+                                ${hasQuantity ? `<div class="service-quantity-indicator">${quantity}</div>` : ''}
+                                <h3>${service.name}</h3>
+                                <div class="service-price">${service.price === 0 ? 'GRATIS' : formatMoney(service.price)}</div>
+                                <div class="service-description">
+                                    ${service.description}
+                                    ${isBirthdayClaimed ? '<br><small style="color: var(--berry-lipstick);">⚠️ Ya reclamaste esta promoción este año</small>' : ''}
+                                </div>
+                                <div class="service-actions">
+                                    <div class="quantity-controls ${hasQuantity ? 'active' : ''}">
+                                        <button class="quantity-btn" type="button" onclick="updateQuantity('${service.id}', -1)">-</button>
+                                        <span class="quantity-display">${quantity}</span>
+                                        <button class="quantity-btn" type="button" onclick="updateQuantity('${service.id}', 1)">+</button>
+                                    </div>
+                                    <button class="add-to-cart-btn"
+                                        type="button"
+                                        onclick='addToCart(${JSON.stringify(service).replace(/'/g, "&#39;")})'
+                                        ${isBirthdayClaimed ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>
+                                        ${isBirthdayClaimed ? 'Ya Reclamado' : (hasQuantity ? 'Actualizar' : 'Agregar')}
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+        function getServiceQuantity(serviceId) {
+            const s = selectedServices.find(item => item.id === serviceId);
+            return s ? s.quantity : 0;
+        }
+
+        function updatePaymentSelectionUI() {
+            document.querySelectorAll('.payment-btn, .payment-transfer-btn').forEach(btn => {
+                btn.classList.toggle('selected-method', btn.dataset.paymentMethod === selectedPaymentMethod);
+            });
+        }
+
+        const NAME_REGEX = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s]+$/;
+        const PHONE_REGEX = /^\+?[0-9]{1,15}$/;
+        function validateName(value, allowEmpty = false) {
+            const v = (value || '').trim();
+            if (!v) return allowEmpty;
+            return NAME_REGEX.test(v) && v.length >= 2 && v.length <= 80;
+        }
+        function validatePhone(value, allowEmpty = false) {
+            const v = (value || '').trim();
+            if (!v) return allowEmpty;
+            if (v.length > 16) return false;
+            return PHONE_REGEX.test(v);
+        }
+        function validateEmail(value) {
+            const v = (value || '').trim();
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        }
+        function setError(inputEl, errorEl, show) {
+            if (!inputEl) return;
+            if (show) { inputEl.classList.add('invalid'); if (errorEl) errorEl.classList.add('show'); }
+            else { inputEl.classList.remove('invalid'); if (errorEl) errorEl.classList.remove('show'); }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateBirthdayButtonState();
+            updateServicesDisplay();
+            loadComments();
+            updateCartDisplay();
+
+            const html = document.documentElement;
+            const storedTheme = localStorage.getItem('afrodyta_theme');
+            const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            html.setAttribute('data-theme', storedTheme || (systemPrefersLight ? 'light' : 'dark'));
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    const current = html.getAttribute('data-theme');
+                    const next = current === 'light' ? 'dark' : 'light';
+                    html.setAttribute('data-theme', next);
+                    localStorage.setItem('afrodyta_theme', next);
+                });
+            }
+
+            const currencyToggle = document.getElementById('currencyToggle');
+            function refreshCurrencyUI() {
+                document.getElementById('internationalNote').hidden = currentCurrency !== 'USD';
+                document.querySelectorAll('[data-mxn]').forEach(el => el.textContent = pesos(el.dataset.mxn));
+                document.querySelectorAll('.cur-opt').forEach(el => {
+                    el.classList.toggle('active', el.dataset.cur === currentCurrency);
+                });
+            }
+            refreshCurrencyUI();
+            currencyToggle.addEventListener('click', () => {
+                currentCurrency = currentCurrency === 'MXN' ? 'USD' : 'MXN';
+                localStorage.setItem('afrodyta_currency', currentCurrency);
+                refreshCurrencyUI();
+                updateServicesDisplay();
+                updateCartDisplay();
+                updatePaymentSection();
+                updateFloatingCart();
+                showNotification(`Moneda cambiada a ${currentCurrency}`, 'info', 'Moneda');
+            });
+
+            const floatingCartBtn = document.getElementById('floatingCartBtn');
+            const cartDrawerClose = document.getElementById('cartDrawerClose');
+            const cartDrawerOverlay = document.getElementById('cartDrawerOverlay');
+            const cartDrawerCheckout = document.getElementById('cartDrawerCheckout');
+
+            if (floatingCartBtn) floatingCartBtn.addEventListener('click', openCartDrawer);
+            if (cartDrawerClose) cartDrawerClose.addEventListener('click', closeCartDrawer);
+            if (cartDrawerOverlay) cartDrawerOverlay.addEventListener('click', closeCartDrawer);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeCartDrawer();
+            });
+
+            const copyAmountBtn = document.getElementById('copyAmountBtn');
+            const copyAmountText = document.getElementById('copyAmountText');
+            if (copyAmountBtn) {
+                copyAmountBtn.addEventListener('click', async () => {
+                    const amount = rawAmount(currentFinalTotal);
+
+                    const showCopied = () => {
+                        copyAmountBtn.classList.add('copied');
+                        copyAmountText.textContent = `✓ ¡Copiado! $${amount} MXN`;
+                        const svgEl = copyAmountBtn.querySelector('svg');
+                        if (svgEl) svgEl.outerHTML = CHECK_ICON_LG;
+                        showNotification(`Monto copiado: $${amount} MXN`, 'success', 'Copiado');
+                        setTimeout(() => {
+                            copyAmountBtn.classList.remove('copied');
+                            copyAmountText.textContent = '📋 Copiar monto exacto';
+                            const svgEl2 = copyAmountBtn.querySelector('svg');
+                            if (svgEl2) svgEl2.outerHTML = COPY_ICON;
+                        }, 2600);
+                    };
+
+                    try {
+                        await navigator.clipboard.writeText(amount);
+                        showCopied();
+                    } catch (err) {
+                        const ta = document.createElement('textarea');
+                        ta.value = amount;
+                        ta.style.position = 'fixed';
+                        ta.style.left = '-9999px';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try {
+                            document.execCommand('copy');
+                            showCopied();
+                        } catch {
+                            showNotification('No se pudo copiar. Copia manualmente el monto.', 'error', 'Error');
+                        }
+                        document.body.removeChild(ta);
+                    }
+                });
+            }
+
+            document.querySelectorAll('.payment-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    selectedPaymentMethod = this.dataset.paymentMethod || null;
+                    updatePaymentSelectionUI();
+                });
+            });
+
+            const transferToggleBtn = document.getElementById('transferToggleBtn');
+            const transferPanel = document.getElementById('transferPanel');
+            if (transferToggleBtn && transferPanel) {
+                transferToggleBtn.addEventListener('click', () => {
+                    selectedPaymentMethod = 'Transferencia bancaria';
+                    updatePaymentSelectionUI();
+                    const isOpen = transferToggleBtn.getAttribute('aria-expanded') === 'true';
+                    if (isOpen) {
+                        transferPanel.hidden = true;
+                        transferToggleBtn.setAttribute('aria-expanded', 'false');
+                    } else {
+                        transferPanel.hidden = false;
+                        transferToggleBtn.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            }
+
+            document.querySelectorAll('.copy-field-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const text = btn.dataset.copy;
+                    const copyIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+                    const checkIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+                    const flashCopied = () => {
+                        btn.classList.add('copied');
+                        btn.innerHTML = checkIcon;
+                        setTimeout(() => {
+                            btn.classList.remove('copied');
+                            btn.innerHTML = copyIcon;
+                        }, 1800);
+                    };
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        flashCopied();
+                        showNotification('Copiado al portapapeles', 'success', 'Copiado');
+                    } catch {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.left = '-9999px';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try {
+                            document.execCommand('copy');
+                            flashCopied();
+                            showNotification('Copiado al portapapeles', 'success', 'Copiado');
+                        } catch {
+                            showNotification('No se pudo copiar', 'error', 'Error');
+                        }
+                        document.body.removeChild(ta);
+                    }
+                });
+            });
+
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const navIndicator = document.getElementById('navIndicator');
+            function moveIndicator(btn) {
+                if (!navIndicator || !btn) return;
+                const menu = btn.closest('.nav-menu');
+                if (!menu) return;
+                const menuRect = menu.getBoundingClientRect();
+                const btnRect = btn.getBoundingClientRect();
+                navIndicator.style.left = (btnRect.left - menuRect.left) + 'px';
+                navIndicator.style.width = btnRect.width + 'px';
+            }
+            
+            // ✅ FUNCIÓN MODIFICADA: Cierra el carrito y actualiza visibilidad al cambiar de pestaña
+            function switchTab(tabId) {
+                tabButtons.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                const targetBtn = document.querySelector(`.tab-button[data-tab="${tabId}"]`);
+                if (targetBtn) { targetBtn.classList.add('active'); moveIndicator(targetBtn); }
+                const targetSection = document.getElementById(tabId);
+                if (targetSection) targetSection.classList.add('active');
+                if (window.innerWidth <= 768) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    document.getElementById('navShell').classList.remove('open');
+                    document.getElementById('navToggle').setAttribute('aria-expanded', 'false');
+                }
+                if (window.applyReveal) window.applyReveal();
+                if (window.observeTitles) window.observeTitles();
+                
+                if (tabId !== 'servicios') {
+                    closeCartDrawer();
+                }
+                updateFloatingCart();
+            }
+            window.switchTab = switchTab;
+
+            if (cartDrawerCheckout) {
+                cartDrawerCheckout.addEventListener('click', () => {
+                    closeCartDrawer();
+                    switchTab('cita');
+                });
+            }
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    switchTab(this.getAttribute('data-tab'));
+                });
+            });
+            setTimeout(() => {
+                const activeBtn = document.querySelector('.tab-button.active');
+                if (activeBtn) moveIndicator(activeBtn);
+            }, 100);
+            window.addEventListener('resize', () => {
+                const activeBtn = document.querySelector('.tab-button.active');
+                if (activeBtn && window.innerWidth > 768) moveIndicator(activeBtn);
+            });
+
+            const navToggle = document.getElementById('navToggle');
+            const navShell = document.getElementById('navShell');
+            navToggle.addEventListener('click', () => {
+                const open = navShell.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            document.addEventListener('click', (e) => {
+                if (!navShell.contains(e.target) && navShell.classList.contains('open')) {
+                    navShell.classList.remove('open');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            const serviceMenuBtns = document.querySelectorAll('.service-menu-btn');
+            const serviceCategories = document.querySelectorAll('.services-category');
+            serviceMenuBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const categoryId = this.getAttribute('data-category');
+                    serviceMenuBtns.forEach(b => b.classList.remove('active'));
+                    serviceCategories.forEach(cat => cat.classList.remove('active'));
+                    this.classList.add('active');
+                    document.getElementById(categoryId).classList.add('active');
+                });
+            });
+
+            document.getElementById('birthdayPromoBtn').addEventListener('click', function() {
+                if (this.disabled) { showNotification('❌ Ya reclamaste tu lectura de cumpleaños este año', 'warning', 'Atención'); return; }
+                const birthdayService = { id: 'cumpleanos', name: 'Lectura de Cumpleaños', price: 0, description: 'Lectura especial de cumpleaños gratis (válida 3 días antes/después)' };
+                addToCart(birthdayService);
+                switchTab('cita');
+            });
+
+            document.querySelectorAll('.btn[data-tab="cita"]').forEach(element => {
+                element.addEventListener('click', function() { switchTab('cita'); });
+            });
+
+            const birthdayInput = document.getElementById('birthday');
+            const birthdayWarning = document.getElementById('birthdayWarning');
+            birthdayInput.addEventListener('change', function() {
+                if (!isValidBirthdayForPromotion(this.value)) { birthdayWarning.style.display = 'block'; }
+                else { birthdayWarning.style.display = 'none'; }
+            });
+
+            const nameInput = document.getElementById('name');
+            const phoneInput = document.getElementById('phone');
+            const emailInput = document.getElementById('email');
+            const nameError = document.getElementById('nameError');
+            const phoneError = document.getElementById('phoneError');
+            const emailError = document.getElementById('emailError');
+
+            nameInput.addEventListener('input', function() {
+                const cleaned = this.value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü\s]/g, '');
+                if (cleaned !== this.value) this.value = cleaned;
+                setError(this, nameError, this.value.length > 0 && !validateName(this.value));
+            });
+            phoneInput.addEventListener('input', function() {
+                let cleaned = this.value.replace(/[^0-9+]/g, '');
+                if (cleaned.includes('+') && cleaned.indexOf('+') !== 0) cleaned = cleaned.replace(/\+/g, '');
+                if (cleaned.length > 16) cleaned = cleaned.slice(0, 16);
+                if (cleaned !== this.value) this.value = cleaned;
+                setError(this, phoneError, this.value.length > 0 && !validatePhone(this.value));
+            });
+            emailInput.addEventListener('input', function() {
+                setError(this, emailError, this.value.length > 0 && !validateEmail(this.value));
+            });
+            emailInput.addEventListener('blur', function() {
+                setError(this, emailError, this.value.length > 0 && !validateEmail(this.value));
+            });
+
+            const commentNameInput = document.getElementById('commentName');
+            const commentPhoneInput = document.getElementById('commentPhone');
+            const commentNameError = document.getElementById('commentNameError');
+            const commentPhoneError = document.getElementById('commentPhoneError');
+
+            commentNameInput.addEventListener('input', function() {
+                const cleaned = this.value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü\s]/g, '');
+                if (cleaned !== this.value) this.value = cleaned;
+                setError(this, commentNameError, this.value.length > 0 && !validateName(this.value));
+            });
+            commentPhoneInput.addEventListener('input', function() {
+                let cleaned = this.value.replace(/[^0-9+]/g, '');
+                if (cleaned.includes('+') && cleaned.indexOf('+') !== 0) cleaned = cleaned.replace(/\+/g, '');
+                if (cleaned.length > 16) cleaned = cleaned.slice(0, 16);
+                if (cleaned !== this.value) this.value = cleaned;
+                setError(this, commentPhoneError, this.value.length > 0 && !validatePhone(this.value));
+            });
+
+            document.getElementById('commentForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const name = commentNameInput.value.trim();
+                const phone = commentPhoneInput.value.trim();
+                const text = document.getElementById('commentText').value.trim();
+                const isAnonymous = document.getElementById('isAnonymous').checked;
+                let valid = true;
+                if (!name || !validateName(name)) { setError(commentNameInput, commentNameError, true); valid = false; }
+                if (!phone || !validatePhone(phone)) { setError(commentPhoneInput, commentPhoneError, true); valid = false; }
+                if (!text) { showNotification('Por favor escribe tu comentario.', 'warning', 'Atención'); valid = false; }
+                if (!valid) { showNotification('Revisa los campos marcados en rojo.', 'error', 'Datos inválidos'); return; }
+                const submitBtn = document.getElementById('submitCommentBtn');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = '🌍 Publicando...';
+                submitBtn.disabled = true;
+                try {
+                    const firstName = isAnonymous ? 'Anónimo' : name.split(' ')[0];
+                    const cleanPhone = phone.replace(/\D/g, '');
+                    const comment = {
+                        author: firstName, text: text,
+                        phone: cleanPhone.substring(0, 3) + '*****' + cleanPhone.substring(8),
+                        isAnonymous: isAnonymous, location: 'En línea',
+                        date: new Date().toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                        timestamp: new Date().toISOString()
+                    };
+                    const saved = await saveComment(comment);
+                    if (saved) {
+                        this.reset();
+                        document.getElementById('isAnonymous').checked = false;
+                        showNotification('¡Gracias por tu comentario!', 'success', 'Comentario publicado');
+                    } else { showNotification('No se pudo guardar el comentario.', 'error', 'Error'); }
+                } catch (error) {
+                    showNotification('Error al publicar comentario. Intenta nuevamente.', 'error', 'Error');
+                } finally {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+
+            document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const nameVal = nameInput.value.trim();
+                const phoneVal = phoneInput.value.trim();
+                const emailVal = emailInput.value.trim();
+                let valid = true;
+                if (!nameVal || !validateName(nameVal)) { setError(nameInput, nameError, true); valid = false; }
+                if (!phoneVal || !validatePhone(phoneVal)) { setError(phoneInput, phoneError, true); valid = false; }
+                if (!emailVal || !validateEmail(emailVal)) { setError(emailInput, emailError, true); valid = false; }
+                if (!valid) { showNotification('Revisa los campos marcados en rojo.', 'error', 'Datos inválidos'); return; }
+                if (selectedServices.length === 0) { showNotification('Agrega al menos un servicio antes de enviar.', 'warning', 'Carrito vacío'); return; }
+
+                const hasBirthdayReading = selectedServices.some(s => s.id === 'cumpleanos');
+                if (hasBirthdayReading) {
+                    const birthday = document.getElementById('birthday').value;
+                    if (!isValidBirthdayForPromotion(birthday)) {
+                        showNotification('La lectura de cumpleaños solo está disponible 3 días antes o después de tu cumpleaños.', 'warning', 'Fecha no válida');
+                        return;
+                    }
+                }
+
+                const commentsVal = document.getElementById('comments').value.trim();
+                let packageInfo = 'SERVICIOS SELECCIONADOS:\n';
+                const subtotal = selectedServices.reduce((sum, s) => sum + (s.price * s.quantity), 0);
+                const finalTotal = applyPromotions(subtotal);
+                selectedServices.forEach(service => {
+                    packageInfo += `• ${service.name} x${service.quantity} - ${displayPrice(linePrice(service))}\n`;
+                });
+                packageInfo += `\nSUBTOTAL: ${displayPrice(listedTotal())}`;
+                const discountsContainer = document.getElementById('discountsList');
+                const finalRow = document.getElementById('finalTotalRow');
+                if (finalRow && finalRow.style.display !== 'none') {
+                    const discountItems = discountsContainer.querySelectorAll('.discount-item');
+                    discountItems.forEach(item => {
+                        const desc = item.querySelector('.discount-description').textContent;
+                        const amount = item.querySelector('.discount-amount').textContent;
+                        packageInfo += `\n${desc}: ${amount}`;
+                    });
+                    packageInfo += `\nTOTAL FINAL: ${formatMoney(finalTotal)}`;
+                } else {
+                    packageInfo += `\nTOTAL: ${formatMoney(finalTotal)}`;
+                }
+
+                if (currentCurrency === 'USD') packageInfo += `\nCOBRO EN PESOS: ${pesos(chargeMXN(finalTotal))}`;
+                const paymentMethodLabel = selectedPaymentMethod || 'No especificado';
+                packageInfo += `\n\nMÉTODO DE PAGO: ${paymentMethodLabel}`;
+
+                document.getElementById('loadingMessage').style.display = 'block';
+                document.getElementById('successMessage').style.display = 'none';
+                document.getElementById('errorMessage').style.display = 'none';
+                document.getElementById('submitButton').disabled = true;
+
+                const templateParams = {
+                    from_name: nameVal,
+                    from_phone: phoneVal,
+                    from_email: emailVal,
+                    package: packageInfo,
+                    consultation_type: 'En línea (WhatsApp)',
+                    direccion: 'No aplica (consulta en línea)',
+                    coordenadas: 'No aplica',
+                    comments: commentsVal || 'No proporcionó comentarios adicionales',
+                    date: new Date().toLocaleString('es-MX'),
+                    total: chargeMXN(finalTotal),
+                    total_usd: mxnToUsd(chargeMXN(finalTotal)),
+                    currency: 'MXN',
+                    payment_method: paymentMethodLabel
+                };
+
+                emailjs.send('service_z35hg3c', 'template_p8np16h', templateParams)
+                    .then(function() {
+                        document.getElementById('loadingMessage').style.display = 'none';
+                        document.getElementById('successMessage').style.display = 'block';
+                        document.getElementById('submitButton').disabled = false;
+                        showNotification('Solicitud enviada. Te contactaremos en menos de 24 horas.', 'success', '¡Enviado!');
+                        setTimeout(() => {
+                            document.getElementById('appointmentForm').reset();
+                            document.getElementById('successMessage').style.display = 'none';
+                            document.getElementById('birthdaySection').classList.remove('active');
+                            selectedServices = [];
+                            selectedPaymentMethod = null;
+                            updatePaymentSelectionUI();
+                            saveCart(); updateCartDisplay(); updateServicesDisplay();
+                        }, 5000);
+                    }, function() {
+                        document.getElementById('loadingMessage').style.display = 'none';
+                        document.getElementById('errorMessage').style.display = 'block';
+                        document.getElementById('submitButton').disabled = false;
+                        showNotification('No se pudo enviar la solicitud. Intenta nuevamente.', 'error', 'Error de envío');
+                    });
+            });
+        });
+    </script>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">emailjs.init("D9IIhpZUFtIUOA0Rr");</script>
+
+    <script>
+    (function() {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const progressBar = document.getElementById('scrollProgress');
+        let ticking = false;
+        function updateProgress() {
+            const h = document.documentElement;
+            const scrolled = h.scrollTop;
+            const max = h.scrollHeight - h.clientHeight;
+            const pct = max > 0 ? (scrolled / max) * 100 : 0;
+            if (progressBar) progressBar.style.width = pct + '%';
+            ticking = false;
+        }
+        window.addEventListener('scroll', () => {
+            if (!ticking) { requestAnimationFrame(updateProgress); ticking = true; }
+        }, { passive: true });
+        updateProgress();
+
+        document.addEventListener('mousemove', (e) => {
+            const el = e.target.closest('.about-card, .issue-card, .service-card, .promotion-card, .comment-card');
+            if (!el) return;
+            const rect = el.getBoundingClientRect();
+            el.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width) * 100 + '%');
+            el.style.setProperty('--my', ((e.clientY - rect.top) / rect.height) * 100 + '%');
+        }, { passive: true });
+
+        if (!prefersReduced) {
+            const cards = document.querySelectorAll('.tarot-bg-card');
+            window.addEventListener('mousemove', (e) => {
+                const cx = (e.clientX / window.innerWidth - 0.5) * 2;
+                const cy = (e.clientY / window.innerHeight - 0.5) * 2;
+                cards.forEach((card, i) => {
+                    const depth = (i + 1) * 5;
+                    card.style.marginLeft = (cx * depth) + 'px';
+                    card.style.marginTop = (cy * depth) + 'px';
+                });
+            }, { passive: true });
+        }
+
+        let revealObserver;
+        function applyReveal(scope) {
+            const root = scope || document;
+            const items = root.querySelectorAll('.reveal:not(.in-view)');
+            if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in-view')); return; }
             if (!revealObserver) {
-                revealObserver = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (en) {
-                        if (en.isIntersecting) {
-                            en.target.classList.add('in-view');
-                            revealObserver.unobserve(en.target);
+                revealObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in-view');
+                            revealObserver.unobserve(entry.target);
                         }
                     });
                 }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
             }
-            $$('.reveal, .section-title').forEach(function (el) {
-                if (el.classList.contains('in-view')) return;
-                revealObserver.observe(el);
-            });
+            items.forEach(el => revealObserver.observe(el));
         }
+        window.applyReveal = applyReveal;
 
-        function bindCardGlow() {
-            var cards = $$('.about-card, .issue-card, .service-card, .promotion-card, .comment-card');
-            cards.forEach(function (card) {
-                if (card.dataset.glowBound === '1') return;
-                card.dataset.glowBound = '1';
-                card.addEventListener('pointermove', function (e) {
-                    var rect = card.getBoundingClientRect();
-                    card.style.setProperty('--mx', (((e.clientX - rect.left) / rect.width) * 100) + '%');
-                    card.style.setProperty('--my', (((e.clientY - rect.top) / rect.height) * 100) + '%');
-                });
+        const titleObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('in-view'); titleObserver.unobserve(e.target); }
             });
+        }, { threshold: 0.4 }) : null;
+        function observeTitles(scope) {
+            const titles = (scope || document).querySelectorAll('.section-title');
+            if (titleObserver) titles.forEach(t => titleObserver.observe(t));
+            else titles.forEach(t => t.classList.add('in-view'));
         }
+        window.observeTitles = observeTitles;
 
-        /* ============================================================
-           PROMOCIONES: ESTADO VISUAL
-           ============================================================ */
-        function updatePromotionsUI() {
-            function setPromo(cardId, badgeId, textId, active, activeBadge, inactiveBadge, activeText, inactiveText) {
-                var card = document.getElementById(cardId);
-                var badge = document.getElementById(badgeId);
-                var text = document.getElementById(textId);
-                if (card) card.classList.toggle('promotion-active', active);
-                if (badge) badge.textContent = active ? activeBadge : inactiveBadge;
-                if (text) text.textContent = active ? activeText : inactiveText;
-            }
+        window.addEventListener('load', () => { applyReveal(); observeTitles(); });
+        document.addEventListener('DOMContentLoaded', () => { applyReveal(); observeTitles(); });
 
-            var carta = isCartaSeason();
-            setPromo('promoCartaAnio', 'badgeCartaAnio', 'textCartaAnio', carta,
-                'ACTIVA', 'TEMPORADA',
-                '¡Activa ahora! Compra tu Lectura del Año y recibe gratis tu Carta Arcano del Año.',
-                'Válido del 28 de Diciembre al 4 de Enero.');
-
-            var buenFin = isBuenFin();
-            setPromo('promoBuenFin', 'badgeBuenFin', 'textBuenFin', buenFin,
-                'ACTIVA', 'INACTIVA',
-                '¡Activa ahora! 20% de descuento en todas las lecturas.',
-                'Próximamente del 12 al 20 de noviembre.');
-
-            var anio = isAnioNuevo();
-            setPromo('promoAnioNuevo', 'badgeAnioNuevo', 'textAnioNuevo', anio,
-                'ACTIVA', 'PRÓXIMAMENTE',
-                '¡Activa ahora! 10% de descuento en todas las lecturas.',
-                'Promoción de año nuevo (1 al 7 de enero).');
-
-            var miCumple = isMiCumple();
-            setPromo('promoMiCumple', 'badgeMiCumple', null, miCumple,
-                'ACTIVA', 'ESPECIAL', '', '');
-        }
-
-        /* ============================================================
-           VALIDACIÓN DEL FORMULARIO
-           ============================================================ */
-        function setFieldError(input, errEl, show) {
-            if (input) input.classList.toggle('invalid', show);
-            if (errEl) errEl.classList.toggle('show', show);
-        }
-
-        function validateForm() {
-            var ok = true;
-            var name = $('#name'), phone = $('#phone'), email = $('#email');
-
-            if (name) {
-                var nameOk = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s]{3,60}$/.test(name.value.trim());
-                setFieldError(name, $('#nameError'), !nameOk);
-                if (!nameOk) ok = false;
-            }
-            if (phone) {
-                var v = phone.value.trim();
-                var phoneOk = /^\+?\d{7,15}$/.test(v) && v.length <= 16;
-                setFieldError(phone, $('#phoneError'), !phoneOk);
-                if (!phoneOk) ok = false;
-            }
-            if (email) {
-                var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
-                setFieldError(email, $('#emailError'), !emailOk);
-                if (!emailOk) ok = false;
-            }
-            if (birthdayActive) {
-                var warn = $('#birthdayWarning');
-                var validB = isBirthdayValid();
-                if (warn) warn.style.display = validB ? 'none' : 'block';
-                if (!validB) ok = false;
-            }
-            return ok;
-        }
-
-        /* ============================================================
-           INICIALIZACIÓN
-           ============================================================ */
-        function init() {
-            /* Tema */
-            var html = document.documentElement;
-            if (!html.getAttribute('data-theme')) html.setAttribute('data-theme', 'dark');
-            var savedTheme = localStorage.getItem('afrodyta_theme');
-            if (savedTheme === 'light' || savedTheme === 'dark') html.setAttribute('data-theme', savedTheme);
-
-            /* Moneda */
-            updateCurrencyUI();
-
-            /* Referido por URL */
-            try {
-                var params = new URLSearchParams(window.location.search);
-                if (params.get('ref') === '1') localStorage.setItem('afrodyta_ref', '1');
-            } catch (e) {}
-
-            /* Año del footer */
-            var yearEl = $('#year');
-            if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-            /* Servicios y animaciones */
-            renderServices();
-            bindCardGlow();
-            observeReveals();
-            updatePromotionsUI();
-
-            /* Estado inicial */
-            updateAll();
-
-            /* Indicador del nav */
-            positionIndicator();
-            window.addEventListener('load', positionIndicator);
-
-            /* ============ Delegación global de clics ============ */
-            document.addEventListener('click', function (e) {
-                var tabEl = e.target.closest('[data-tab]');
-                if (tabEl) {
-                    e.preventDefault();
-                    switchTab(tabEl.getAttribute('data-tab'));
-                    return;
-                }
-
-                var addBtn = e.target.closest('[data-add]');
-                if (addBtn) { addToCart(addBtn.getAttribute('data-add')); return; }
-
-                var plus = e.target.closest('[data-qty-plus]');
-                if (plus) { changeQty(plus.getAttribute('data-qty-plus'), 1); return; }
-
-                var minus = e.target.closest('[data-qty-minus]');
-                if (minus) { changeQty(minus.getAttribute('data-qty-minus'), -1); return; }
-
-                var dPlus = e.target.closest('[data-drawer-plus]');
-                if (dPlus) { changeQty(dPlus.getAttribute('data-drawer-plus'), 1); return; }
-
-                var dMinus = e.target.closest('[data-drawer-minus]');
-                if (dMinus) { changeQty(dMinus.getAttribute('data-drawer-minus'), -1); return; }
-
-                var rem = e.target.closest('[data-remove]');
-                if (rem) { removeFromCart(rem.getAttribute('data-remove')); return; }
-
-                var copyField = e.target.closest('[data-copy]');
-                if (copyField) { copyText(copyField.getAttribute('data-copy'), copyField); return; }
-
-                var payBtn = e.target.closest('.payment-btn');
-                if (payBtn) { selectPaymentMethod(payBtn); return; }
-            });
-
-            /* ============ Categorías de servicios ============ */
-            $$('.service-menu-btn').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    var cat = btn.getAttribute('data-category');
-                    $$('.service-menu-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
-                    $$('.services-category').forEach(function (sec) {
-                        sec.classList.toggle('active', sec.id === cat);
-                    });
-                    bindCardGlow();
-                    observeReveals();
-                });
-            });
-
-            /* ============ Tema ============ */
-            var themeToggle = $('#themeToggle');
-            if (themeToggle) {
-                themeToggle.addEventListener('click', function () {
-                    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
-                    document.documentElement.setAttribute('data-theme', isLight ? 'dark' : 'light');
-                    localStorage.setItem('afrodyta_theme', isLight ? 'dark' : 'light');
-                    showToast('info', isLight ? 'Modo oscuro activado' : 'Modo claro activado', 'La apariencia se guardó en tu dispositivo.');
-                });
-            }
-
-            /* ============ Moneda ============ */
-            var currencyToggle = $('#currencyToggle');
-            if (currencyToggle) {
-                currencyToggle.addEventListener('click', function () {
-                    currency = currency === 'MXN' ? 'USD' : 'MXN';
-                    localStorage.setItem('afrodyta_currency', currency);
-                    updateCurrencyUI();
-                    updateAll();
-                    showToast('info', 'Moneda: ' + currency, 'Los precios se actualizaron a ' + currency + '.');
-                });
-            }
-
-            /* ============ Menú móvil ============ */
-            var navToggle = $('#navToggle');
-            if (navToggle) {
-                navToggle.addEventListener('click', function () {
-                    var shell = $('#navShell');
-                    if (!shell) return;
-                    var open = shell.classList.toggle('open');
-                    navToggle.setAttribute('aria-expanded', String(open));
-                });
-            }
-            document.addEventListener('click', function (e) {
-                var shell = $('#navShell');
-                if (!shell || !shell.classList.contains('open')) return;
-                if (!e.target.closest('#navShell')) {
-                    shell.classList.remove('open');
-                    var t = $('#navToggle');
-                    if (t) t.setAttribute('aria-expanded', 'false');
-                }
-            });
-
-            /* ============ Carrito: abrir / cerrar ============ */
-            var floatingBtn = $('#floatingCartBtn');
-            if (floatingBtn) floatingBtn.addEventListener('click', openCart);
-            var cartClose = $('#cartClose');
-            if (cartClose) cartClose.addEventListener('click', closeCart);
-            var overlay = $('#cartOverlay');
-            if (overlay) overlay.addEventListener('click', closeCart);
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape') closeCart();
-            });
-            var cartCheckout = $('#cartCheckout');
-            if (cartCheckout) {
-                cartCheckout.addEventListener('click', function () {
-                    if (cartCount() === 0) return;
-                    closeCart();
-                    switchTab('cita');
-                });
-            }
-
-            /* ============ Promo de cumpleaños ============ */
-            var birthdayPromoBtn = $('#birthdayPromoBtn');
-            if (birthdayPromoBtn) {
-                birthdayPromoBtn.addEventListener('click', function () {
-                    birthdayActive = true;
-                    var section = $('#birthdaySection');
-                    if (section) section.classList.add('active');
-                    if (!cart.has('e5')) cart.set('e5', 1);
-                    updateAll();
-                    switchTab('cita');
-                    setTimeout(function () {
-                        if (!section) return;
-                        var y = section.getBoundingClientRect().top + window.pageYOffset - 120;
-                        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-                        var input = $('#birthday');
-                        if (input) input.focus({ preventScroll: true });
-                    }, 450);
-                    showToast('info', '🎂 Promo de cumpleaños', 'Ingresa tu fecha para validar tu lectura gratis.');
-                });
-            }
-
-            /* ============ Fecha de cumpleaños ============ */
-            var birthdayInput = $('#birthday');
-            if (birthdayInput) {
-                birthdayInput.addEventListener('change', function () {
-                    var warn = $('#birthdayWarning');
-                    if (!birthdayInput.value) {
-                        if (warn) warn.style.display = 'none';
-                    } else {
-                        var valid = isBirthdayValid();
-                        if (warn) warn.style.display = valid ? 'none' : 'block';
-                    }
-                    updateAll();
-                });
-            }
-
-            /* ============ Transferencia ============ */
-            var transferBtn = $('#transferToggleBtn');
-            var transferPanel = $('#transferPanel');
-            if (transferBtn && transferPanel) {
-                transferBtn.addEventListener('click', function () {
-                    var expanded = transferBtn.getAttribute('aria-expanded') === 'true';
-                    transferBtn.setAttribute('aria-expanded', String(!expanded));
-                    transferPanel.hidden = expanded;
-                    selectPaymentMethod(transferBtn);
-                });
-            }
-
-            /* ============ Copiar monto ============ */
-            var copyAmountBtn = $('#copyAmountBtn');
-            if (copyAmountBtn) {
-                copyAmountBtn.addEventListener('click', function () {
-                    var text = fmt(currentTotalMXN);
-                    var label = $('#copyAmountText');
-                    copyText(text).then(function (ok) {
-                        if (ok) {
-                            copyAmountBtn.classList.add('copied');
-                            if (label) label.textContent = '✅ ¡Monto copiado!';
-                            showToast('success', 'Monto copiado', text + ' listo para pegar en tu pago.');
-                            setTimeout(function () {
-                                copyAmountBtn.classList.remove('copied');
-                                if (label) label.textContent = '📋 Copiar monto exacto';
-                            }, 2200);
-                        } else {
-                            showToast('error', 'No se pudo copiar', 'Copia el monto manualmente: ' + text);
-                        }
-                    });
-                });
-            }
-
-            /* ============ Limpiar errores al escribir ============ */
-            [['#name', '#nameError'], ['#phone', '#phoneError'], ['#email', '#emailError']].forEach(function (pair) {
-                var input = $(pair[0]);
-                var err = $(pair[1]);
-                if (!input) return;
-                input.addEventListener('input', function () {
-                    input.classList.remove('invalid');
-                    if (err) err.classList.remove('show');
-                });
-            });
-
-            /* ============ Envío del formulario ============ */
-            var form = $('#appointmentForm');
-            if (form) {
-                form.addEventListener('submit', function (e) {
-                    e.preventDefault();
-
-                    if (!validateForm()) {
-                        showToast('error', 'Revisa el formulario', 'Corrige los campos marcados para continuar.');
-                        return;
-                    }
-                    if (cartCount() === 0) {
-                        showToast('warning', 'Carrito vacío', 'Selecciona al menos una lectura antes de enviar tu solicitud.');
-                        return;
-                    }
-
-                    var loading = $('#loadingMessage');
-                    var success = $('#successMessage');
-                    var error = $('#errorMessage');
-                    var submitBtn = $('#submitButton');
-
-                    if (success) success.style.display = 'none';
-                    if (error) error.style.display = 'none';
-                    if (loading) loading.style.display = 'block';
-                    if (submitBtn) {
-                        submitBtn.disabled = true;
-                        submitBtn.style.opacity = '0.7';
-                    }
-
-                    setTimeout(function () {
-                        if (loading) loading.style.display = 'none';
-                        if (submitBtn) {
-                            submitBtn.disabled = false;
-                            submitBtn.style.opacity = '';
-                        }
-                        if (success) success.style.display = 'block';
-
-                        showToast('success', '¡Solicitud enviada!', 'Nos pondremos en contacto contigo en menos de 24 horas.');
-
-                        var sessions = parseInt(localStorage.getItem('afrodyta_sessions') || '0', 10) + 1;
-                        localStorage.setItem('afrodyta_sessions', String(sessions));
-
-                        cart.clear();
-                        birthdayActive = false;
-                        var bSection = $('#birthdaySection');
-                        if (bSection) bSection.classList.remove('active');
-                        var warn = $('#birthdayWarning');
-                        if (warn) warn.style.display = 'none';
-
-                        form.reset();
-                        var online = $('#online');
-                        if (online) online.checked = true;
-
-                        updateAll();
-                    }, 1500);
-                });
-            }
-
-            /* ============ Scroll y resize ============ */
-            window.addEventListener('scroll', updateScrollProgress, { passive: true });
-            window.addEventListener('resize', function () {
-                positionIndicator();
-                updateScrollProgress();
-            });
-            updateScrollProgress();
-        }
-
-        function updateCurrencyUI() {
-            $$('.cur-opt').forEach(function (el) {
-                el.classList.toggle('active', el.getAttribute('data-cur') === currency);
-            });
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', init);
-        } else {
-            init();
-        }
+        const contentWatcher = new MutationObserver(() => { applyReveal(); observeTitles(); });
+        document.querySelectorAll('.tab-content').forEach(section => {
+            contentWatcher.observe(section, { attributes: true, attributeFilter: ['class'] });
+        });
     })();
     </script>
 </body>
