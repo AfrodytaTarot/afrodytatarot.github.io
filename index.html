@@ -882,6 +882,16 @@
             .payment-ap { grid-column: auto; }
         }
 
+        /* USD checkout: only international payment options; preserve MXN layout. */
+        .payment-options[data-currency="USD"] .payment-mp,
+        .payment-options[data-currency="USD"] .payment-transfer-btn,
+        .payment-options[data-currency="USD"] .transfer-panel { display: none !important; }
+        .payment-options[data-currency="USD"] .payment-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .payment-options[data-currency="USD"] .payment-ap { grid-column: auto; }
+        @media (max-width: 420px) {
+            .payment-options[data-currency="USD"] .payment-buttons { grid-template-columns: 1fr; }
+        }
+
         .birthday-section { display: none; margin-top: 1.5rem; padding: 1.5rem; background: rgba(238,183,125,0.10); border-radius: 12px; border: 1px solid var(--light-caramel); }
         .birthday-section.active { display: block; animation: fadeIn .5s; }
         .birthday-warning {
@@ -1534,7 +1544,7 @@
                         </div>
 
                         <p class="payment-instructions">
-                            💡 Al pagar o transferir, <strong>usa el monto exacto</strong> que aparece arriba. Después envía tu comprobante por WhatsApp junto con tu solicitud de cita.
+                            💡 <span id="paymentActionLabel">Al pagar o transferir</span>, <strong>usa el monto exacto</strong> que aparece arriba. Después envía tu comprobante por WhatsApp junto con tu solicitud de cita.
                         </p>
                     </div>
 
@@ -2394,6 +2404,24 @@
             return s ? s.quantity : 0;
         }
 
+        function isPaymentMethodAllowed(method) {
+            return currentCurrency !== 'USD' || method === 'PayPal' || method === 'AstroPay';
+        }
+        function updatePaymentMethods() {
+            const section = document.getElementById('paymentOptions');
+            if (!section) return;
+            section.dataset.currency = currentCurrency;
+            const actionLabel = document.getElementById('paymentActionLabel');
+            if (actionLabel) actionLabel.textContent = currentCurrency === 'USD' ? 'Al pagar' : 'Al pagar o transferir';
+            if (currentCurrency === 'USD') {
+                const transferPanel = document.getElementById('transferPanel');
+                const transferToggle = document.getElementById('transferToggleBtn');
+                if (transferPanel) transferPanel.hidden = true;
+                if (transferToggle) transferToggle.setAttribute('aria-expanded','false');
+            }
+            if (selectedPaymentMethod && !isPaymentMethodAllowed(selectedPaymentMethod)) selectedPaymentMethod = null;
+            updatePaymentSelectionUI();
+        }
         function updatePaymentSelectionUI() {
             document.querySelectorAll('.payment-btn, .payment-transfer-btn').forEach(btn => {
                 btn.classList.toggle('selected-method', btn.dataset.paymentMethod === selectedPaymentMethod);
@@ -2446,6 +2474,7 @@
             const currencyToggle = document.getElementById('currencyToggle');
             function refreshCurrencyUI() {
                 document.getElementById('internationalNote').hidden = currentCurrency !== 'USD';
+                updatePaymentMethods();
                 document.querySelectorAll('[data-mxn]').forEach(el => el.textContent = pesos(el.dataset.mxn));
                 document.querySelectorAll('.cur-opt').forEach(el => {
                     el.classList.toggle('active', el.dataset.cur === currentCurrency);
@@ -2517,7 +2546,11 @@
             }
 
             document.querySelectorAll('.payment-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
+                btn.addEventListener('click', function(event) {
+                    if (!isPaymentMethodAllowed(this.dataset.paymentMethod)) {
+                        event.preventDefault();
+                        return;
+                    }
                     selectedPaymentMethod = this.dataset.paymentMethod || null;
                     updatePaymentSelectionUI();
                 });
@@ -2527,6 +2560,7 @@
             const transferPanel = document.getElementById('transferPanel');
             if (transferToggleBtn && transferPanel) {
                 transferToggleBtn.addEventListener('click', () => {
+                    if (!isPaymentMethodAllowed('Transferencia bancaria')) return;
                     selectedPaymentMethod = 'Transferencia bancaria';
                     updatePaymentSelectionUI();
                     const isOpen = transferToggleBtn.getAttribute('aria-expanded') === 'true';
