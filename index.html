@@ -1557,29 +1557,30 @@
                 <div class="comment-form">
                     <h3>💬 Deja tu comentario</h3>
                     <form id="commentForm" novalidate>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="commentName">Nombre *</label>
-                                <input type="text" id="commentName" class="form-control" placeholder="Tu nombre" autocomplete="name" required>
-                                <span class="form-error" id="commentNameError">Solo letras y espacios.</span>
-                            </div>
-                            <div class="form-group">
-                                <label for="commentPhone">Número de teléfono *</label>
-                                <input type="tel" id="commentPhone" class="form-control" placeholder="Ej. +528334377000" autocomplete="tel" inputmode="tel" maxlength="16" required>
-                                <span class="form-error" id="commentPhoneError">Solo números y +, máximo 16.</span>
-                            </div>
+                        <div class="form-group">
+                            <label for="commentName">Nombre o alias (si no publicas de forma anónima)</label>
+                            <input type="text" id="commentName" class="form-control" placeholder="Tu nombre o alias" autocomplete="nickname" maxlength="60">
+                            <span class="form-error" id="commentNameError">Escribe un nombre o alias de hasta 60 caracteres.</span>
                         </div>
                         <div class="form-group">
                             <label for="commentText">Tu comentario *</label>
-                            <textarea id="commentText" class="form-control" placeholder="Comparte tu experiencia, testimonio o cualquier mensaje que quieras dejar..." required rows="5"></textarea>
+                            <textarea id="commentText" class="form-control" placeholder="Comparte tu experiencia. Evita incluir teléfonos, direcciones u otros datos privados." required rows="5" maxlength="1000"></textarea>
                         </div>
                         <div class="form-group">
                             <div class="radio-option">
                                 <input type="checkbox" id="isAnonymous">
-                                <label for="isAnonymous">Publicar como anónimo (tu nombre y teléfono no se mostrarán)</label>
+                                <label for="isAnonymous">Publicar como anónimo</label>
                             </div>
                         </div>
-                        <button type="submit" class="btn" style="width: 100%;" id="submitCommentBtn">Publicar comentario</button>
+                        <div class="form-group">
+                            <div class="radio-option">
+                                <input type="checkbox" id="reviewConsent" required>
+                                <label for="reviewConsent">Acepto que mi comentario pueda publicarse tras revisión.</label>
+                            </div>
+                        </div>
+                        <div hidden aria-hidden="true"><label for="reviewWebsite">Sitio web</label><input type="text" id="reviewWebsite" tabindex="-1" autocomplete="off"></div>
+                        <p style="font-size:.88rem;margin:.75rem 0;">Las reseñas se muestran después de su aprobación. No solicitamos tu número de teléfono.</p>
+                        <button type="submit" class="btn" style="width: 100%;" id="submitCommentBtn">Enviar comentario</button>
                     </form>
                 </div>
                 <div class="comments-list" id="commentsList">
@@ -1658,7 +1659,7 @@
     </aside>
 
     <script>
-        const SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz0FfyZyxVbg8kFmJbprhNwlTYDNFVHpSj8CMpWL0yVRQ2HvOui_h4QoIhIW0wOaz8/exec';
+        const SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz4x4kjUCEuPlI4lpHXkNcWh8BTXMcQ0YXXPJ6SP4Sc7rjLHV4peyYPXxdq9yzbp67Xiw/exec';
         const EXCHANGE_RATE = 20;
         let currentCurrency = localStorage.getItem('afrodyta_currency') || 'MXN';
         let currentFinalTotal = 0;
@@ -1946,79 +1947,95 @@
         };
 
         let comments = [];
-        function loadComments() {
-            const commentsList = document.getElementById('commentsList');
-            commentsList.innerHTML = '<div class="loading-comments">📡 Cargando comentarios...</div>';
-            loadCommentsFromLocalStorage();
-            loadCommentsFromGoogleSheets();
-        }
-        function loadCommentsFromGoogleSheets() {
-            const script = document.createElement("script");
-            script.src = SHEET_SCRIPT_URL + "?action=getComments&callback=handleComments&timestamp=" + Date.now();
-            document.body.appendChild(script);
-        }
-        function handleComments(data) {
-            if (data && data.success && data.comments) {
-                comments = data.comments;
-                displayComments();
-                localStorage.setItem('afrodyta_comments', JSON.stringify(comments));
-            }
-        }
-        function loadCommentsFromLocalStorage() {
-            try {
-                const localComments = JSON.parse(localStorage.getItem('afrodyta_comments')) || [];
-                if (localComments.length > 0) { comments = localComments; displayComments(); }
-            } catch (error) { console.error(error); }
-        }
-        function saveComment(comment) {
-            return new Promise((resolve) => {
-                const localSuccess = saveCommentToLocalStorage(comment);
-                if (!localSuccess) { resolve(false); return; }
-                const script = document.createElement("script");
-                script.src = SHEET_SCRIPT_URL + "?action=addComment"
-                    + "&author=" + encodeURIComponent(comment.author)
-                    + "&text=" + encodeURIComponent(comment.text)
-                    + "&phone=" + encodeURIComponent(comment.phone)
-                    + "&isAnonymous=" + encodeURIComponent(comment.isAnonymous)
-                    + "&location=" + encodeURIComponent(comment.location)
-                    + "&date=" + encodeURIComponent(comment.date)
-                    + "&timestamp=" + encodeURIComponent(comment.timestamp)
-                    + "&callback=handleAddComment";
+        let pendingReview = null;
+        let commentsLoading = false;
+        function reviewApi(action, params) {
+            return new Promise((resolve, reject) => {
+                const callback = 'afReview_' + Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2,'0')).join('');
+                const script = document.createElement('script');
+                const url = new URL(SHEET_SCRIPT_URL);
+                url.searchParams.set('action', action);
+                url.searchParams.set('callback', callback);
+                url.searchParams.set('t', String(Date.now()));
+                Object.entries(params || {}).forEach(([k,v]) => url.searchParams.set(k,String(v)));
+                let timer;
+                function cleanup() { clearTimeout(timer); delete window[callback]; script.remove(); }
+                window[callback] = data => { cleanup(); resolve(data); };
+                script.onerror = () => { cleanup(); reject(new Error('Sin conexión con comentarios')); };
+                timer = setTimeout(() => { cleanup(); reject(new Error('Tiempo de espera agotado')); }, 10000);
+                script.src = url.href;
                 document.body.appendChild(script);
-                resolve(true);
             });
         }
-        function handleAddComment(data) { if (data && data.success) { loadCommentsFromGoogleSheets(); } }
-        function saveCommentToLocalStorage(comment) {
+        async function loadComments() {
+            if (commentsLoading) return;
+            commentsLoading = true;
+            const list = document.getElementById('commentsList');
+            list.textContent = 'Cargando comentarios…';
             try {
-                comments.unshift(comment);
-                localStorage.setItem('afrodyta_comments', JSON.stringify(comments));
+                const data = await reviewApi('getComments');
+                if (!data || !data.success || !Array.isArray(data.comments)) throw new Error('Respuesta inesperada');
+                comments = data.comments;
                 displayComments();
-                return true;
-            } catch (error) { return false; }
+            } catch (_) {
+                list.textContent = 'No se pudieron cargar las reseñas. Inténtalo más tarde.';
+            } finally {
+                commentsLoading = false;
+            }
+        }
+        async function saveComment(comment) {
+            const fingerprint = JSON.stringify([comment.author, comment.text, comment.isAnonymous]);
+            if (!pendingReview || pendingReview.fingerprint !== fingerprint) {
+                pendingReview = {fingerprint, id: crypto.randomUUID()};
+            }
+            const id = pendingReview.id;
+            const body = new URLSearchParams({
+                action:'addComment', id, author:comment.author, text:comment.text,
+                isAnonymous:String(comment.isAnonymous), website:comment.website || ''
+            });
+            try {
+                await fetch(SHEET_SCRIPT_URL, {method:'POST', body, mode:'no-cors', credentials:'omit'});
+            } catch (_) { /* Aún comprobamos si el servidor recibió el envío. */ }
+            for (let attempt=0;attempt<4;attempt++) {
+                if (attempt) await new Promise(resolve=>setTimeout(resolve,1200));
+                try {
+                    const result = await reviewApi('checkSubmission',{id});
+                    if (result && result.success && result.received === true) {
+                        pendingReview = null;
+                        return true;
+                    }
+                } catch (_) {}
+            }
+            return false;
         }
         function displayComments() {
-            const commentsList = document.getElementById('commentsList');
-            if (comments.length === 0) {
-                commentsList.innerHTML = '<div class="empty-comments">🌟 Sé el primero en dejar un comentario</div>';
+            const list = document.getElementById('commentsList');
+            list.replaceChildren();
+            function element(tag, className, content) {
+                const el = document.createElement(tag);
+                if (className) el.className = className;
+                if (content !== undefined) el.textContent = String(content);
+                return el;
+            }
+            if (!comments.length) {
+                list.append(element('div','empty-comments','Aún no hay reseñas publicadas. Comparte tu experiencia.'));
                 return;
             }
-            commentsList.innerHTML = comments.map(comment => `
-                <div class="comment-card">
-                    <div class="comment-header">
-                        <div>
-                            <span class="comment-author">${comment.author}</span>
-                            ${comment.isAnonymous ? '<span class="anonymous-badge">Anónimo</span>' : ''}
-                            ${comment.location && comment.location !== 'Ubicación no disponible' ?
-                                `<span class="location-badge">📍 ${comment.location}</span>` : ''}
-                        </div>
-                        <div class="comment-date">${comment.date}</div>
-                    </div>
-                    <div class="comment-text">${comment.text}</div>
-                </div>
-            `).join('');
+            comments.forEach(comment => {
+                if (!comment || typeof comment.text !== 'string') return;
+                const card = element('div','comment-card');
+                const header = element('div','comment-header');
+                const nameArea = element('div');
+                nameArea.append(element('span','comment-author',comment.isAnonymous ? 'Anónimo' : (comment.author || 'Anónimo')));
+                if (comment.isAnonymous) nameArea.append(element('span','anonymous-badge','Anónimo'));
+                if (comment.source === 'Instagram' || comment.source === 'WhatsApp') {
+                    nameArea.append(element('span','location-badge','Testimonio compartido de '+comment.source));
+                }
+                header.append(nameArea,element('div','comment-date',comment.date || ''));
+                card.append(header,element('div','comment-text',comment.text));
+                list.append(card);
+            });
         }
-        document.addEventListener("DOMContentLoaded", loadComments);
 
         function hasClaimedBirthdayReading() {
             const claimed = localStorage.getItem('afrodyta_birthday_claimed');
@@ -2687,56 +2704,49 @@
             });
 
             const commentNameInput = document.getElementById('commentName');
-            const commentPhoneInput = document.getElementById('commentPhone');
             const commentNameError = document.getElementById('commentNameError');
-            const commentPhoneError = document.getElementById('commentPhoneError');
-
-            commentNameInput.addEventListener('input', function() {
-                const cleaned = this.value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü\s]/g, '');
-                if (cleaned !== this.value) this.value = cleaned;
-                setError(this, commentNameError, this.value.length > 0 && !validateName(this.value));
-            });
-            commentPhoneInput.addEventListener('input', function() {
-                let cleaned = this.value.replace(/[^0-9+]/g, '');
-                if (cleaned.includes('+') && cleaned.indexOf('+') !== 0) cleaned = cleaned.replace(/\+/g, '');
-                if (cleaned.length > 16) cleaned = cleaned.slice(0, 16);
-                if (cleaned !== this.value) this.value = cleaned;
-                setError(this, commentPhoneError, this.value.length > 0 && !validatePhone(this.value));
-            });
-
-            document.getElementById('commentForm').addEventListener('submit', async function(e) {
+            const anonymousInput = document.getElementById('isAnonymous');
+            function updateReviewName() {
+                commentNameInput.disabled = anonymousInput.checked;
+                setError(commentNameInput,commentNameError,false);
+            }
+            anonymousInput.addEventListener('change',updateReviewName);
+            commentNameInput.addEventListener('input', () => setError(commentNameInput,commentNameError,false));
+            updateReviewName();
+            document.getElementById('commentForm').addEventListener('submit',async function(e) {
                 e.preventDefault();
+                const isAnonymous = anonymousInput.checked;
                 const name = commentNameInput.value.trim();
-                const phone = commentPhoneInput.value.trim();
                 const text = document.getElementById('commentText').value.trim();
-                const isAnonymous = document.getElementById('isAnonymous').checked;
-                let valid = true;
-                if (!name || !validateName(name)) { setError(commentNameInput, commentNameError, true); valid = false; }
-                if (!phone || !validatePhone(phone)) { setError(commentPhoneInput, commentPhoneError, true); valid = false; }
-                if (!text) { showNotification('Por favor escribe tu comentario.', 'warning', 'Atención'); valid = false; }
-                if (!valid) { showNotification('Revisa los campos marcados en rojo.', 'error', 'Datos inválidos'); return; }
+                if (!isAnonymous && (!name || name.length>60)) {
+                    setError(commentNameInput,commentNameError,true);
+                    showNotification('Escribe tu nombre o alias, o elige publicar como anónimo.','warning','Atención');
+                    return;
+                }
+                if (text.length<2 || text.length>1000) {
+                    showNotification('Escribe un comentario de 2 a 1000 caracteres.','warning','Atención');
+                    return;
+                }
+                if (!document.getElementById('reviewConsent').checked) {
+                    showNotification('Confirma que aceptas publicar tu comentario tras revisión.','warning','Atención');
+                    return;
+                }
                 const submitBtn = document.getElementById('submitCommentBtn');
                 const originalText = submitBtn.textContent;
-                submitBtn.textContent = '🌍 Publicando...';
+                submitBtn.textContent = 'Enviando…';
                 submitBtn.disabled = true;
                 try {
-                    const firstName = isAnonymous ? 'Anónimo' : name.split(' ')[0];
-                    const cleanPhone = phone.replace(/\D/g, '');
-                    const comment = {
-                        author: firstName, text: text,
-                        phone: cleanPhone.substring(0, 3) + '*****' + cleanPhone.substring(8),
-                        isAnonymous: isAnonymous, location: 'En línea',
-                        date: new Date().toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
-                        timestamp: new Date().toISOString()
-                    };
-                    const saved = await saveComment(comment);
+                    const saved = await saveComment({author:isAnonymous?'Anónimo':name,text,isAnonymous,website:document.getElementById('reviewWebsite').value});
                     if (saved) {
                         this.reset();
-                        document.getElementById('isAnonymous').checked = false;
-                        showNotification('¡Gracias por tu comentario!', 'success', 'Comentario publicado');
-                    } else { showNotification('No se pudo guardar el comentario.', 'error', 'Error'); }
-                } catch (error) {
-                    showNotification('Error al publicar comentario. Intenta nuevamente.', 'error', 'Error');
+                        updateReviewName();
+                        showNotification('¡Gracias! Tu comentario está pendiente de aprobación.','success','Comentario recibido');
+                        loadComments();
+                    } else {
+                        showNotification('No pudimos confirmar la recepción. Vuelve a intentar con el mismo comentario.','error','No confirmado');
+                    }
+                } catch (_) {
+                    showNotification('No pudimos confirmar la recepción. Vuelve a intentar.','error','No confirmado');
                 } finally {
                     submitBtn.textContent = originalText;
                     submitBtn.disabled = false;
